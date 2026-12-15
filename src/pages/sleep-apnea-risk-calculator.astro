@@ -337,8 +337,8 @@ const relatedTools = [
             <div class="score-denom">/ 8</div>
           </div>
         </div>
-        <div class="risk-badge" id="risk-badge">Low Risk</div>
-        <div class="risk-desc" id="risk-desc">Answer the questions to see your risk assessment</div>
+        <div class="risk-badge" id="risk-badge">Not scored yet</div>
+        <div class="risk-desc" id="risk-desc">Answer all 8 questions to see your result.</div>
       </div>
 
       <!-- Score breakdown -->
@@ -937,13 +937,13 @@ const relatedTools = [
      ============================ */
   var RING_CIRCUMFERENCE = 2 * Math.PI * 85; // ~534.07
 
-  function setRing(score) {
+  function setRing(score, pending) {
     var ring = document.getElementById('score-ring-fill');
     if (!ring) return;
     var frac = score / 8;
     var offset = RING_CIRCUMFERENCE * (1 - frac);
     ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
-    var color = score <= 2 ? 'var(--mint)' : score <= 4 ? 'var(--amber)' : 'var(--coral)';
+    var color = pending ? 'var(--primary)' : score <= 2 ? 'var(--mint)' : score <= 4 ? 'var(--amber)' : 'var(--coral)';
     ring.setAttribute('stroke', color);
   }
 
@@ -1264,7 +1264,11 @@ const relatedTools = [
   /* ============================
      BUILD RECOMMENDATIONS
      ============================ */
-  function buildRecommendations(score, refined) {
+  function buildRecommendations(score, refined, pending) {
+    if (pending) {
+      return '<div class="reco-item reco-mid"><div><div class="reco-title">Finish the questions first</div>' +
+        '<div class="reco-desc">Your recommendations appear once all 8 questions are answered. A partly completed score can look lower than it really is.</div></div></div>';
+    }
     var effectiveRisk = score <= 2 ? 'low' : score <= 4 ? 'mid' : 'high';
     if (refined && refined.elevated) effectiveRisk = 'high';
 
@@ -1303,8 +1307,13 @@ const relatedTools = [
     var scoreNum = document.getElementById('score-num');
     if (scoreNum) scoreNum.textContent = score;
 
+    // A partial score can only rise, so "high" is safe to show early. Low and
+    // intermediate are not, so they wait until every question is answered.
+    var refined = checkIntermediateRefinement(score);
+    var pending = answered < 8 && score < 5 && !(refined && refined.elevated);
+
     // Ring
-    setRing(score);
+    setRing(score, pending);
 
     // Risk class
     var hero = document.getElementById('score-hero');
@@ -1312,7 +1321,12 @@ const relatedTools = [
     var desc = document.getElementById('risk-desc');
 
     hero.className = 'score-hero';
-    if (score <= 2) {
+    if (pending) {
+      badge.textContent = 'Not scored yet';
+      desc.textContent = answered === 0
+        ? 'Answer all 8 questions to see your result.'
+        : answered + ' of 8 questions answered. Answer them all to see your result.';
+    } else if (score <= 2) {
       hero.classList.add('risk-low');
       badge.textContent = 'Low Risk';
       desc.textContent = 'Score 0–2: Low probability of moderate-to-severe OSA';
@@ -1326,10 +1340,6 @@ const relatedTools = [
       desc.textContent = 'Score 5–8: High probability of moderate-to-severe OSA — evaluation recommended';
     }
 
-    if (answered === 0) {
-      desc.textContent = 'Answer the questions to see your risk assessment';
-    }
-
     // Factor breakdown
     var factorGrid = document.getElementById('factor-grid');
     if (factorGrid) factorGrid.innerHTML = buildFactors();
@@ -1338,9 +1348,8 @@ const relatedTools = [
     var refineCard = document.getElementById('refine-card');
     var refineTitle = document.getElementById('refine-title');
     var refineText = document.getElementById('refine-text');
-    var refined = checkIntermediateRefinement(score);
 
-    if (refined && answered >= 4) {
+    if (refined && !pending) {
       refineCard.style.display = 'flex';
       if (refined.elevated) {
         refineTitle.textContent = 'Reclassified: High Risk';
@@ -1364,7 +1373,7 @@ const relatedTools = [
 
     // Recommendations
     var recoBody = document.getElementById('reco-body');
-    if (recoBody) recoBody.innerHTML = buildRecommendations(score, refined);
+    if (recoBody) recoBody.innerHTML = buildRecommendations(score, refined, pending);
   }
 
   /* ============================

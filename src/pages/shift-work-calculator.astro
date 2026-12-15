@@ -56,7 +56,7 @@ const relatedTools = [
   <Nav />
 
   <!-- BREADCRUMB -->
-  <Breadcrumb current="Shift Work Sleep Planner" currentPath="/shift-work-calculator" />
+  <Breadcrumb current="Shift Work Sleep Calculator" currentPath="/shift-work-calculator" />
 
   <!-- CALC HEADER -->
   <div class="calc-header">
@@ -70,7 +70,7 @@ const relatedTools = [
         </svg>
       </div>
       <div>
-        <h1>Shift Work Sleep Planner</h1>
+        <h1>Shift Work Sleep Calculator</h1>
       </div>
     </div>
     <p class="subtitle">Get a personalized sleep, light, meal, and caffeine schedule designed around your shift. Science-backed strategies to minimize circadian disruption.</p>
@@ -114,6 +114,20 @@ const relatedTools = [
       <div class="field">
         <label for="shift-end">Shift end time</label>
         <input type="time" id="shift-end" value="06:00">
+      </div>
+
+      <div class="field">
+        <label for="commute">Journey home</label>
+        <select id="commute">
+          <option value="0">No commute (work from home)</option>
+          <option value="0.25">15 minutes</option>
+          <option value="0.5" selected>30 minutes</option>
+          <option value="0.75">45 minutes</option>
+          <option value="1">1 hour</option>
+          <option value="1.5">1.5 hours</option>
+          <option value="2">2 hours</option>
+        </select>
+        <div class="hint">Melatonin and sleep are scheduled for after you get home</div>
       </div>
 
       <div class="divider"></div>
@@ -251,7 +265,7 @@ const relatedTools = [
         </div>
         <div class="pillar pillar-coral">
           <div class="pillar-title">Melatonin for daytime sleep</div>
-          <div class="pillar-desc">For night shift workers who sleep during the day, melatonin (0.5–3 mg) taken 30 minutes before daytime sleep improves sleep onset and duration. The circadian system suppresses melatonin during daylight hours; exogenous melatonin partially restores the sleep-promoting signal.</div>
+          <div class="pillar-desc">For night shift workers who sleep during the day, melatonin (0.5–3 mg) taken 30 minutes before daytime sleep improves sleep onset and duration. The circadian system suppresses melatonin during daylight hours; exogenous melatonin partially restores the sleep-promoting signal. <strong>Only take it once you are home</strong> — it can cause drowsiness, so never take it before driving.</div>
         </div>
       </div>
       <div class="formula-box">
@@ -271,7 +285,7 @@ const relatedTools = [
 
   <FAQ items={faqs} />
 
-  <CalcSchema name="Shift Work Sleep Planner" description="Personalized sleep, light, and meal schedules for night shifts and rotating shifts. Science-backed strategies for shift workers." slug="shift-work-calculator" />
+  <CalcSchema name="Shift Work Sleep Calculator" description="Personalized sleep, light, and meal schedules for night shifts and rotating shifts. Science-backed strategies for shift workers." slug="shift-work-calculator" />
   <Footer />
 </BaseLayout>
 
@@ -554,6 +568,7 @@ const relatedTools = [
   var shiftTypeEl    = document.getElementById('shift-type');
   var shiftStartEl   = document.getElementById('shift-start');
   var shiftEndEl     = document.getElementById('shift-end');
+  var commuteEl      = document.getElementById('commute');
   var daysOnEl       = document.getElementById('days-on');
   var daysOffEl      = document.getElementById('days-off');
   var caffPrefEl     = document.getElementById('caffeine-pref');
@@ -661,8 +676,9 @@ const relatedTools = [
     // Caffeine half-life
     var halfLife = caffPref === 'sensitive' ? 8 : (caffPref === 'fast' ? 4 : 6);
 
-    // Sleep window: anchor sleep starts ~30 min after shift end, lasts 5.5-6h
-    var sleepStart = endH + 0.5;
+    // Sleep window: anchor sleep starts 30 min after arriving home, lasts 5.5-6h
+    var homeH      = endH + (parseFloat(commuteEl.value) || 0);
+    var sleepStart = homeH + 0.5;
     var sleepEnd   = sleepStart + 5.75;
     // Caffeine cutoff: halfLife hours before sleep such that 1/4 dose remains at sleep
     var caffCutoff = sleepStart - halfLife;
@@ -671,15 +687,15 @@ const relatedTools = [
     var napStart = startH - 2.0;
     var napEnd   = napStart + 0.4167; // ~25 min
 
-    // Melatonin: 30 min before sleep start (daytime sleep)
-    var melatoninTime = sleepStart - 0.5;
+    // Melatonin: on arriving home, 30 min before sleep. Never before the drive home.
+    var melatoninTime = homeH;
 
     // Light exposure: bright light during first half of shift (avoid light near sleep)
     var lightStart = startH;
     var lightEnd   = startH + shiftDur * 0.5;
     // Avoid light window: last 2 hours of shift + commute home
     var avoidLightStart = endH - 2;
-    var avoidLightEnd   = endH + 1.5;
+    var avoidLightEnd   = Math.max(endH + 1.5, sleepStart);
 
     // Meal windows: main meal at shift start, lighter snack mid-shift, avoid 2h pre-sleep
     var meal1Start = startH + 0.5;
@@ -846,7 +862,7 @@ const relatedTools = [
         html += dayRow('coffee', 'Caffeine cutoff', 'Last caffeine by <strong>' + fmtTime(caffCutoff) + '</strong>', 'var(--coral)');
 
         // Melatonin
-        html += dayRow('pill', 'Melatonin 0.5mg', '<strong>' + fmtTime(melatoninTime) + '</strong> (30 min before sleep)', 'var(--mint)');
+        html += dayRow('pill', 'Melatonin 0.5mg', '<strong>' + fmtTime(melatoninTime) + '</strong> (once home, 30 min before sleep — never before driving)', 'var(--mint)');
 
         // Meals
         html += dayRow('utensils', 'Meal 1 (main)', '<strong>' + fmtRange(meal1S, meal1E) + '</strong>', 'var(--mint)');
@@ -975,7 +991,7 @@ const relatedTools = [
   }
 
   // ---- Event listeners ----
-  [shiftTypeEl, shiftStartEl, shiftEndEl, daysOnEl, daysOffEl, caffPrefEl].forEach(function(el) {
+  [shiftTypeEl, shiftStartEl, shiftEndEl, commuteEl, daysOnEl, daysOffEl, caffPrefEl].forEach(function(el) {
     el.addEventListener('change', calculate);
     if (el.tagName === 'INPUT') el.addEventListener('input', calculate);
   });

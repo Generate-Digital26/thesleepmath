@@ -12,13 +12,13 @@ import RelatedTools from '@/components/RelatedTools.astro';
 const faqs: FAQItem[] = [
   {
     question: 'How long does jet lag last?',
-    answer: `<p>Jet lag typically lasts <strong>1 day per time zone crossed when traveling east</strong>, and about <strong>0.75 days per time zone when traveling west</strong>. A 6-hour eastward flight (e.g., New York to London) may take 4–6 days to fully recover from; the same westward trip might take only 3–5 days.</p>
+    answer: `<p>Jet lag typically lasts <strong>1 day per time zone crossed when traveling east</strong>, and about <strong>0.75 days per time zone when traveling west</strong>. A 6-hour eastward trip (e.g., New York to Paris) may take 5–7 days to fully recover from; the same westward trip might take only 4–5 days.</p>
 <p>The difference comes down to the natural drift of your circadian clock. Your body's internal clock runs slightly longer than 24 hours — roughly 24.2 hours — which makes it easier to delay (west travel) than to advance (east travel). Symptoms like daytime fatigue, difficulty sleeping, poor concentration, and digestive disruption typically peak on days 1–2 and fade by day 4–7 depending on the shift size.</p>`,
   },
   {
     question: 'How do you avoid jet lag when traveling?',
     answer: `<p>The most effective strategies to avoid jet lag combine <strong>pre-trip adjustment, light exposure timing, and melatonin</strong>. Start shifting your sleep schedule 2–3 days before departure: go to bed 1–1.5 hours earlier each night for eastward travel, or later for westward travel.</p>
-<p>Once you arrive, <strong>bright morning light</strong> is the most powerful tool for eastward adjustment — it advances your circadian clock. Avoid bright light in the evening when traveling east. For westward travel, reverse this: seek evening light and avoid early morning light. Taking <strong>0.5 mg of melatonin</strong> 5 hours before your new target bedtime also accelerates clock shifting. Stay hydrated, avoid alcohol on the flight, and spend time outdoors on arrival days to anchor your new schedule.</p>`,
+<p>Once you arrive, <strong>bright morning light</strong> is the most powerful tool for eastward adjustment — it advances your circadian clock. Avoid bright light in the evening when traveling east. For westward travel, reverse this: seek evening light and avoid early morning light. For eastward trips, taking <strong>0.5 mg of melatonin</strong> 5 hours before your new target bedtime also accelerates clock shifting. Stay hydrated, avoid alcohol on the flight, and spend time outdoors on arrival days to anchor your new schedule.</p>`,
   },
   {
     question: 'Is jet lag worse going east or west?',
@@ -27,8 +27,8 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'Does melatonin help with jet lag?',
-    answer: `<p>Yes, <strong>melatonin is one of the best-supported interventions for jet lag</strong>, particularly for eastward travel. The key is dosage and timing: research by Eastman & Burgess (2009) recommends <strong>0.5 mg — a low dose</strong> — taken 5 hours before your desired new bedtime at the destination when traveling east, or at wake time when traveling west.</p>
-<p>Higher doses (3–10 mg) are widely sold but are not more effective and can cause next-day grogginess. The low 0.5 mg dose acts as a circadian signal rather than a sedative, which is why it works better. Melatonin shifts the clock; it does not knock you out. Start taking it on the day of travel and continue for 3–4 days at destination for best results.</p>`,
+    answer: `<p>Yes, <strong>melatonin is one of the best-supported interventions for jet lag</strong>, particularly for eastward travel. The key is dosage and timing: research by Eastman & Burgess (2009) recommends <strong>0.5 mg — a low dose</strong> — taken 5 hours before your desired new bedtime at the destination when traveling east, or at wake time when traveling west. <strong>Melatonin can make you drowsy at any time of day, so do not drive after taking it.</strong> For westward trips it is optional: evening light does most of the work.</p>
+<p>Higher doses (3–10 mg) are widely sold but are not more effective and can cause next-day grogginess. The low 0.5 mg dose acts as a circadian signal rather than a sedative, which is why it works better. At this dose melatonin mainly shifts the clock, though some people still feel sleepy. Start taking it on the day of travel and continue for 3–4 days at destination for best results.</p>`,
   },
   {
     question: 'What is a jet lag recovery plan?',
@@ -38,7 +38,7 @@ const faqs: FAQItem[] = [
   {
     question: 'How does this time zone adjustment calculator work?',
     answer: `<p>This <strong>time zone adjustment calculator</strong> implements the light-dark cycle shifting method from Eastman & Burgess (2009). You input your home and destination time zones, your habitual sleep schedule, and how many days you have before travel.</p>
-<p>The calculator determines your direction (east or west), computes the total clock shift needed, and generates a day-by-day plan. Each day's card shows a <strong>light exposure window</strong> (when to be in bright sunlight or use a light box), a <strong>light avoidance window</strong> (when to wear sunglasses or stay indoors), a <strong>melatonin time</strong> (0.5 mg at the calculated phase-shifting moment), and a <strong>target sleep window</strong> that shifts 1.5 hours per day toward your destination schedule. Pre-trip days shift your clock before you even board the plane.</p>`,
+<p>Pre-trip days are shown in your home time. From the arrival day on, every time is shown in local time at your destination.</p><p>The calculator determines your direction (east or west), computes the total clock shift needed, and generates a day-by-day plan. Each day's card shows a <strong>light exposure window</strong> (when to be in bright sunlight or use a light box), a <strong>light avoidance window</strong> (when to wear sunglasses or stay indoors), a <strong>melatonin time</strong> (0.5 mg at the calculated phase-shifting moment), and a <strong>target sleep window</strong> that shifts 1.5 hours per day toward your destination schedule. Pre-trip days shift your clock before you even board the plane.</p>`,
   },
 ];
 
@@ -50,13 +50,13 @@ const relatedTools = [
 ---
 
 <BaseLayout
-  title="Jet Lag Calculator & Recovery Planner — The Sleep Math"
+  title="Jet Lag Calculator — The Sleep Math"
   description="Get a personalized jet lag recovery plan. Enter your time zones and sleep schedule for day-by-day light, meal timing, and sleep adjustment guidance."
 >
   <Nav />
 
   <!-- BREADCRUMB -->
-  <Breadcrumb current="Jet Lag Planner" currentPath="/jet-lag-calculator" />
+  <Breadcrumb current="Jet Lag Calculator" currentPath="/jet-lag-calculator" />
 
   <!-- CALC HEADER -->
   <div class="calc-header">
@@ -69,7 +69,7 @@ const relatedTools = [
         </svg>
       </div>
       <div>
-        <h1>Jet Lag Planner</h1>
+        <h1>Jet Lag Calculator</h1>
       </div>
     </div>
     <p class="subtitle">Get a personalized day-by-day jet lag recovery plan — with exact light exposure, melatonin, and sleep timing for every day before and after your trip.</p>
@@ -177,6 +177,7 @@ const relatedTools = [
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <span id="direction-text">Traveling 6h east — Paris / Berlin</span>
       </div>
+      <div class="field"><div class="hint">City names use standard (winter) time. If daylight saving time is in effect where you are or where you're going, pick the option one hour ahead — for example, UTC+1 for London in summer.</div></div>
 
       <div class="divider"></div>
 
@@ -211,12 +212,12 @@ const relatedTools = [
         </div>
         <div class="hero-right">
           <div class="hero-stat">
-            <div class="hero-stat-num" id="recovery-days">4–6 days</div>
-            <div class="hero-stat-label">estimated recovery</div>
+            <div class="hero-stat-num" id="recovery-days">5–7 days</div>
+            <div class="hero-stat-label">recovery without pre-trip shifting</div>
           </div>
           <div class="hero-divider"></div>
           <div class="hero-stat">
-            <div class="hero-stat-num" id="pretrip-gain">2h head start</div>
+            <div class="hero-stat-num" id="pretrip-gain">4.5h head start</div>
             <div class="hero-stat-label">pre-trip possible</div>
           </div>
         </div>
@@ -229,11 +230,11 @@ const relatedTools = [
           <div class="stat-label">timezone difference</div>
         </div>
         <div class="stat-card s-coral">
-          <div class="stat-num" id="stat-recovery">4–6 days</div>
-          <div class="stat-label">est. recovery</div>
+          <div class="stat-num" id="stat-recovery">5–7 days</div>
+          <div class="stat-label">recovery without pre-trip shifting</div>
         </div>
         <div class="stat-card s-primary">
-          <div class="stat-num" id="stat-pretrip">2h</div>
+          <div class="stat-num" id="stat-pretrip">4.5h</div>
           <div class="stat-label">pre-trip head start</div>
         </div>
       </div>
@@ -242,7 +243,7 @@ const relatedTools = [
       <div class="plan-card">
         <div class="plan-header">
           <h3>Your day-by-day plan</h3>
-          <p class="plan-subtitle">Based on Eastman &amp; Burgess light-shifting protocol</p>
+          <p class="plan-subtitle">Pre-trip days are in home time. From arrival on, all times are local time at your destination.</p>
         </div>
         <div id="plan-days"></div>
       </div>
@@ -263,19 +264,19 @@ const relatedTools = [
       <div class="science-pillars">
         <div class="pillar pillar-amber">
           <div class="pillar-title">Light exposure timing</div>
-          <div class="pillar-desc">Bright light in the morning advances the clock (eastward adaptation). Bright light in the evening delays the clock (westward adaptation). The advance/delay boundary falls approximately 6 hours before your temperature minimum — typically around 4–6 AM home time.</div>
+          <div class="pillar-desc">Bright light in the morning advances the clock (eastward adaptation). Bright light in the evening delays the clock (westward adaptation). The boundary between the two falls around your body-temperature minimum, roughly 2–3 hours before you naturally wake — typically around 4–6 AM home time.</div>
         </div>
         <div class="pillar pillar-primary">
           <div class="pillar-title">Melatonin (0.5 mg)</div>
-          <div class="pillar-desc">A low 0.5 mg dose acts as a circadian signal, not a sedative. Taken 5 hours before the new target bedtime for eastward travel, or at wake time for westward travel. Higher doses are no more effective and can cause grogginess.</div>
+          <div class="pillar-desc">A low 0.5 mg dose acts as a circadian signal, not a sedative. Taken 5 hours before the new target bedtime for eastward travel, or (optionally) at wake time for westward travel. It can cause drowsiness, so do not drive after taking it.</div>
         </div>
       </div>
       <div class="formula-box">
         <div class="formula-main">Shift per day ≈ 1.5h | Recovery days (east) ≈ Δtz | Recovery days (west) ≈ 0.75 × Δtz</div>
-        <div class="formula-desc">Δtz = total timezone hours crossed · Pre-trip days provide a head start of up to 2–3h</div>
+        <div class="formula-desc">Δtz = total timezone hours crossed · Each pre-trip day provides about a 1.5h head start</div>
       </div>
       <p>
-        For shifts greater than 8 hours, it is sometimes faster to shift in the opposite direction (e.g., a 10h eastward shift is equivalent to a 14h westward shift, so going "west" may be easier). The calculator flags this when relevant.
+        Your body clock can reach the same destination time by shifting in either direction. A 14h eastward shift, for example, is equivalent to a 10h westward shift. The calculator always plans for the shorter of the two.
       </p>
       <div class="citation">
         Eastman, C. &amp; Burgess, H. (2009). How to travel the world without jet lag. <em>Sleep Medicine Clinics, 4(2), 241–255.</em>
@@ -287,7 +288,7 @@ const relatedTools = [
 
   <FAQ items={faqs} />
 
-  <CalcSchema name="Jet Lag Planner" description="Get a day-by-day jet lag recovery plan based on Eastman & Burgess (2009). Enter your time zones and sleep schedule to get exact light exposure, melatonin, and sleep timing for each recovery day." slug="jet-lag-calculator" />
+  <CalcSchema name="Jet Lag Calculator" description="Get a day-by-day jet lag recovery plan based on Eastman & Burgess (2009). Enter your time zones and sleep schedule to get exact light exposure, melatonin, and sleep timing for each recovery day." slug="jet-lag-calculator" />
   <Footer />
 </BaseLayout>
 
@@ -359,6 +360,8 @@ const relatedTools = [
     background-repeat: no-repeat; background-position: right 0.75rem center;
     padding-right: 2.25rem; background-size: 12px;
   }
+  .day-zone { font-size: 0.72rem; font-weight: 600; color: var(--text-soft); }
+  .plan-note { font-size: 0.8rem; color: var(--text-mid); line-height: 1.5; margin-top: 0.85rem; }
   .field .hint { font-size: 0.72rem; color: var(--text-soft); margin-top: 0.3rem; line-height: 1.4; }
   .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
 
@@ -538,12 +541,12 @@ const relatedTools = [
   }
 
   function fmtTime(h) {
-    h = ((h % 24) + 24) % 24;
-    var period = h >= 12 ? 'PM' : 'AM';
-    var hh = Math.floor(h) % 12;
+    // Round to whole minutes first so 5:59.9 becomes 6:00, not 5:60
+    var total = ((Math.round(h * 60) % 1440) + 1440) % 1440;
+    var period = total >= 720 ? 'PM' : 'AM';
+    var hh = Math.floor(total / 60) % 12;
     if (hh === 0) hh = 12;
-    var mm = Math.round((h - Math.floor(h)) * 60);
-    if (mm === 60) { hh = (hh % 12) + 1; mm = 0; period = h < 12 || h >= 23 ? 'PM' : 'PM'; }
+    var mm = total % 60;
     return hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + period;
   }
 
@@ -578,11 +581,6 @@ const relatedTools = [
       shiftHours = westShift;
     }
 
-    // For >8h east, check if going west is actually shorter
-    if (eastShift > 8 && westShift < eastShift) {
-      direction = 'west';
-      shiftHours = westShift;
-    }
     if (shiftHours === 0) {
       direction = 'none';
     }
@@ -644,10 +642,10 @@ const relatedTools = [
     }
 
     // Build day-by-day plan
-    buildPlan(bedH, wakeH, shiftHours, direction, pretripDays, pretripHours);
+    buildPlan(bedH, wakeH, shiftHours, direction, pretripDays, pretripHours, destLabel);
   }
 
-  function buildPlan(bedH, wakeH, shiftHours, direction, pretripDays, pretripShiftApplied) {
+  function buildPlan(bedH, wakeH, shiftHours, direction, pretripDays, pretripShiftApplied, destLabel) {
     planDays.innerHTML = '';
 
     if (shiftHours === 0) {
@@ -656,10 +654,15 @@ const relatedTools = [
     }
 
     var stepPerDay = 1.5; // hours clock shift per day
-    var totalDays  = Math.ceil(shiftHours / stepPerDay);
+    // Days still needed after landing, once any pre-trip shifting is counted
+    var totalDays  = Math.max(1, Math.ceil((shiftHours - pretripShiftApplied) / stepPerDay));
 
     // Sign: east = advance (sleep earlier), west = delay (sleep later)
     var sign = direction === 'east' ? -1 : 1;
+
+    // Destination clock minus home clock. Body-clock times are worked out in home
+    // time, so this converts them to local time after arrival.
+    var destOffset = -sign * shiftHours;
 
     var days = [];
 
@@ -678,10 +681,10 @@ const relatedTools = [
     }
 
     days.forEach(function (day) {
-      var bed  = bedH  + day.shift;
-      var wake = wakeH + day.shift;
-      var midSleep = wake + (bed - wake) / 2; // midpoint of sleep (approx temp min)
-      var tempMin  = midSleep + 2; // temperature min ~2h before natural wake
+      var isHome = day.type === 'pretrip';
+      var offset = isHome ? 0 : destOffset;
+      var bed  = bedH  + day.shift + offset;
+      var wake = wakeH + day.shift + offset;
 
       // Light and dark windows based on Eastman & Burgess
       var lightStart, lightEnd, darkStart, darkEnd, melatoninTime;
@@ -717,7 +720,7 @@ const relatedTools = [
       var cardClass = 'day-card' + (day.type === 'pretrip' ? ' pretrip' : '');
 
       var html = '<div class="' + cardClass + '">';
-      html += '<div class="day-card-title">' + day.label + ' ' + tag + '</div>';
+      html += '<div class="day-card-title">' + day.label + ' ' + tag + ' <span class="day-zone">' + (isHome ? 'Home time' : destLabel + ' time') + '</span></div>';
       html += '<div class="day-rows">';
       html += '<div class="day-row"><span class="day-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span><span class="day-row-label">' + lightAdvice + '</span><span class="day-row-val"><strong>' + fmtRange(lightStart, lightEnd) + '</strong></span></div>';
       html += '<div class="day-row"><span class="day-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span><span class="day-row-label">' + darkAdvice + '</span><span class="day-row-val"><strong>' + fmtRange(darkStart, darkEnd) + '</strong></span></div>';
@@ -728,6 +731,11 @@ const relatedTools = [
 
       planDays.insertAdjacentHTML('beforeend', html);
     });
+
+    planDays.insertAdjacentHTML('beforeend',
+      '<p class="plan-note">After the last day shown, keep to your usual bedtime and wake time in local time. ' +
+      (direction === 'west' ? 'Melatonin is optional for westward trips. ' : '') +
+      'Melatonin can make you drowsy, so do not drive after taking it.</p>');
   }
 
   // ---- Event listeners ----

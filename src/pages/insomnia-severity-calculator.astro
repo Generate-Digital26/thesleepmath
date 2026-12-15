@@ -50,7 +50,7 @@ const relatedTools = [
 ---
 
 <BaseLayout
-  title="Insomnia Severity Calculator (ISI) — The Sleep Math"
+  title="Insomnia Severity Index (ISI) — The Sleep Math"
   description="Validated Insomnia Severity Index with 7 questions. Rate your sleep difficulties over the past 2 weeks and get a clinical severity score with personalized guidance."
 >
   <Nav />
@@ -248,11 +248,11 @@ const relatedTools = [
           <div class="gauge-center">
             <div class="gauge-score" id="gauge-score">0</div>
             <div class="gauge-denom">/ 28</div>
-            <div class="gauge-label-inner" id="gauge-label-inner">No Insomnia</div>
+            <div class="gauge-label-inner" id="gauge-label-inner">So far</div>
           </div>
         </div>
-        <div class="severity-badge" id="severity-badge">No Clinical Insomnia</div>
-        <div class="severity-sub" id="severity-sub">Answer the questions to see your insomnia severity assessment.</div>
+        <div class="severity-badge" id="severity-badge">Not scored yet</div>
+        <div class="severity-sub" id="severity-sub">Answer all 7 questions to see your result.</div>
       </div>
 
       <!-- Component breakdown -->
@@ -556,6 +556,7 @@ const relatedTools = [
     font-size: 0.7rem; font-weight: 800; padding: 0.1rem 0.45rem;
     border-radius: 99px; flex-shrink: 0;
   }
+  .comp-score-badge.s-na { background: #f0eef5; color: var(--text-soft); }
   .comp-score-badge.s0 { background: #dcfce7; color: #065f46; }
   .comp-score-badge.s1 { background: #ecfdf5; color: #047857; }
   .comp-score-badge.s2 { background: #fef9c3; color: #78350f; }
@@ -716,6 +717,22 @@ const relatedTools = [
     return total;
   }
 
+  function getAnswered() {
+    var n = 0;
+    for (var i = 1; i <= 7; i++) if (state['q' + i] >= 0) n++;
+    return n;
+  }
+
+  // No verdict until every question is answered
+  function getPending(answered) {
+    return {
+      cls: '', badge: 'Not scored yet', inner: 'So far', color: '#7c6aff',
+      sub: answered === 0 ? 'Answer all 7 questions to see your result.'
+                          : answered + ' of 7 questions answered. Answer them all to see your result.',
+      level: 'pending'
+    };
+  }
+
   function getSeverity(score) {
     if (score <= 7) return {
       cls: 'sev-none', badge: 'No Clinical Insomnia', inner: 'No Insomnia',
@@ -753,8 +770,7 @@ const relatedTools = [
     var offset = CIRC - drawn;
     arc.setAttribute('stroke-dasharray', CIRC.toFixed(2));
     arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
-    var sev = getSeverity(score);
-    arc.setAttribute('stroke', sev.color);
+    arc.setAttribute('stroke', getAnswered() < 7 ? '#7c6aff' : getSeverity(score).color);
   }
 
   // =====================
@@ -771,7 +787,7 @@ const relatedTools = [
       html += '<div class="comp-item">' +
         '<div class="comp-top">' +
           '<span class="comp-name">' + c.label + '</span>' +
-          '<span class="comp-score-badge s' + s + '">' + scoreLabels[s] + '</span>' +
+          (v < 0 ? '<span class="comp-score-badge s-na">Not answered</span>' : '<span class="comp-score-badge s' + s + '">' + scoreLabels[s] + '</span>') +
         '</div>' +
         '<div class="comp-bar-track">' +
           '<div class="comp-bar-fill s' + s + '" style="width:' + pct.toFixed(1) + '%"></div>' +
@@ -814,6 +830,11 @@ const relatedTools = [
     var sev = getSeverity(score);
     var html = '';
 
+    if (getAnswered() < 7) {
+      return buildRecCard('fair', 'Finish the questions first',
+        'Your recommendations appear once all 7 questions are answered. A partly completed score can look lower than it really is.');
+    }
+
     // General recommendation based on severity
     if (sev.level === 'none') {
       html += buildRecCard('good', 'Your sleep appears healthy',
@@ -848,7 +869,8 @@ const relatedTools = [
   // =====================
   function render() {
     var score = getTotal();
-    var sev = getSeverity(score);
+    var answered = getAnswered();
+    var sev = answered < 7 ? getPending(answered) : getSeverity(score);
 
     // Gauge
     var scoreEl = document.getElementById('gauge-score');

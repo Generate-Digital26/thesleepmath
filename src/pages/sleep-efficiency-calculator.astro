@@ -41,7 +41,7 @@ const faqs: FAQItem[] = [
   {
     question: 'Is it bad to spend too much time in bed?',
     answer: `<p>Yes — counterintuitively, <strong>spending excessive time in bed can worsen insomnia</strong>. When you lie in bed awake for long periods, your brain learns to associate the bed with wakefulness and arousal rather than sleep. This conditioned wakefulness is one of the main mechanisms that turns short-term sleep problems into chronic insomnia.</p>
-<p>Sleep restriction therapy — one of the most effective CBT-I components — deliberately reduces time in bed to approximately match actual sleep time. This initially causes some mild sleep deprivation that builds sleep pressure, which consolidates sleep, raises efficiency above 85%, and then allows time in bed to be gradually extended. While it sounds paradoxical, restricting time in bed is one of the fastest ways to improve long-term sleep quality.</p>`,
+<p>Sleep restriction therapy — one of the most effective CBT-I components — deliberately reduces time in bed to approximately match actual sleep time, though protocols usually set a minimum of about 5 hours. This initially causes some mild sleep deprivation that builds sleep pressure, which consolidates sleep, raises efficiency above 85%, and then allows time in bed to be gradually extended. While it sounds paradoxical, restricting time in bed is one of the fastest ways to improve long-term sleep quality.</p>`,
   },
 ];
 
@@ -240,7 +240,7 @@ const relatedTools = [
       </p>
       <p>
         Sleep restriction therapy works by temporarily reducing time in bed to approximately match
-        actual sleep time. This builds homeostatic sleep pressure, consolidates fragmented sleep,
+        actual sleep time, usually with a floor of about 5 hours in bed. This builds homeostatic sleep pressure, consolidates fragmented sleep,
         and drives efficiency upward. Once efficiency exceeds 90% for a week, time in bed is
         extended in 15-minute increments.
       </p>
@@ -696,8 +696,10 @@ const relatedTools = [
       gClass = 'g-poor'; giClass = 'gi-poor';
       heading = 'Poor efficiency — sleep restriction may help';
       body = '<p>Your efficiency of <strong>' + Math.round(efficiency) + '%</strong> is significantly below the clinical threshold. At this level, CBT-I therapists often recommend <strong>sleep restriction therapy</strong> in addition to stimulus control.</p>' +
-             '<p><strong>Sleep restriction:</strong> Temporarily reduce your time in bed to match your actual sleep time (your TST is <strong>' + fmtHM(tstMin) + '</strong>). This builds sleep pressure, consolidates fragmented sleep, and drives efficiency above 85%. Once efficiency holds above 90% for a week, extend time in bed by 15 minutes.</p>' +
-             '<p><strong>Important:</strong> Sleep restriction should ideally be guided by a CBT-I trained therapist, especially if you have a health condition or need to drive.</p>' +
+             (tstMin < 300
+               ? '<p><strong>You are sleeping under 5 hours (' + fmtHM(tstMin) + ').</strong> Do not cut your time in bed to match this. Sleep restriction protocols usually set a minimum of about 5 hours in bed. Please speak to a doctor or a CBT-I trained therapist.</p>'
+               : '<p><strong>Sleep restriction:</strong> This temporarily limits time in bed to roughly your actual sleep time (currently <strong>' + fmtHM(tstMin) + '</strong>), and never below about 5 hours. It builds sleep pressure and consolidates fragmented sleep. Once efficiency holds above 90% for a week, time in bed is extended by 15 minutes.</p>') +
+             '<p><strong>Important:</strong> Sleep restriction makes you sleepier at first. Do it with a CBT-I trained therapist or doctor, and do not drive or operate machinery if you feel sleepy. Get medical advice first if you have epilepsy, bipolar disorder, sleep apnea, or are pregnant.</p>' +
              trackTip;
     }
 

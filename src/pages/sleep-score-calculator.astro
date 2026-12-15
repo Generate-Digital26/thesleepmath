@@ -346,11 +346,11 @@ const relatedTools = [
           <div class="gauge-center">
             <div class="gauge-score" id="gauge-score">0</div>
             <div class="gauge-denom">/ 21</div>
-            <div class="gauge-label-inner" id="gauge-label-inner">Good</div>
+            <div class="gauge-label-inner" id="gauge-label-inner">So far</div>
           </div>
         </div>
-        <div class="quality-label" id="quality-label">Good Sleep Quality</div>
-        <div class="quality-sub" id="quality-sub">Score 0–5: Your sleep quality appears healthy. Keep it up!</div>
+        <div class="quality-label" id="quality-label">Not scored yet</div>
+        <div class="quality-sub" id="quality-sub">Complete all 7 sections to see your result.</div>
         <div class="threshold-row">
           <span class="thresh-chip thresh-good">0–5 Good</span>
           <span class="thresh-chip thresh-fair">6–10 Fair</span>
@@ -729,6 +729,7 @@ const relatedTools = [
     font-size: 0.7rem; font-weight: 800; padding: 0.1rem 0.45rem;
     border-radius: 99px; flex-shrink: 0;
   }
+  .comp-score-badge.s-na { background: #f0eef5; color: var(--text-soft); }
   .comp-score-badge.s0 { background: #dcfce7; color: #065f46; }
   .comp-score-badge.s1 { background: #ecfdf5; color: #047857; }
   .comp-score-badge.s2 { background: #fef9c3; color: #78350f; }
@@ -904,6 +905,24 @@ const relatedTools = [
     return 3;
   }
 
+  // A component counts as answered only when all of its questions are
+  function isAnswered(key) {
+    if (key === 'c1') return state.quality >= 0;
+    if (key === 'c2') return state.latency >= 0 && state.latency2 >= 0;
+    if (key === 'c3') return state.duration >= 0;
+    if (key === 'c4') return state.effComp >= 0 && state.duration >= 0;
+    if (key === 'c5') {
+      for (var k in state.distItems) if (state.distItems[k] < 0) return false;
+      return true;
+    }
+    if (key === 'c6') return state.medication >= 0;
+    return state.dysfunction1 >= 0 && state.dysfunction2 >= 0;
+  }
+
+  function countAnswered() {
+    return getComponents().filter(function (c) { return isAnswered(c.key); }).length;
+  }
+
   function getComponents() {
     return [
       { name: 'Subjective Quality',   score: scoreC1(), key: 'c1' },
@@ -945,7 +964,7 @@ const relatedTools = [
     var offset = CIRC - drawn;
     arc.setAttribute('stroke-dasharray', CIRC.toFixed(2));
     arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
-    var color = score <= 5 ? '#10b981' : score <= 10 ? '#f59e0b' : '#ff6b52';
+    var color = countAnswered() < 7 ? '#7c6aff' : score <= 5 ? '#10b981' : score <= 10 ? '#f59e0b' : '#ff6b52';
     arc.setAttribute('stroke', color);
   }
 
@@ -972,7 +991,7 @@ const relatedTools = [
       html += '<div class="comp-item">' +
         '<div class="comp-top">' +
           '<span class="comp-name">' + c.name + '</span>' +
-          '<span class="comp-score-badge s' + s + '">' + scoreLabel + '</span>' +
+          (isAnswered(c.key) ? '<span class="comp-score-badge s' + s + '">' + scoreLabel + '</span>' : '<span class="comp-score-badge s-na">Not complete</span>') +
         '</div>' +
         '<div class="comp-bar-track">' +
           '<div class="comp-bar-fill s' + s + '" style="width:' + pct.toFixed(1) + '%"></div>' +
@@ -1031,6 +1050,10 @@ const relatedTools = [
   };
 
   function buildRecs(comps) {
+    if (countAnswered() < 7) {
+      return buildRecCard({ level: 'fair', title: 'Finish the questions first', desc: 'Your recommendations appear once all 7 sections are complete. A partly completed score can look better than it really is.' });
+    }
+
     // Sort by score descending, show top 3 worst components
     var sorted = comps.slice().sort(function(a, b) { return b.score - a.score; });
     var html = '';
@@ -1080,7 +1103,11 @@ const relatedTools = [
   function render() {
     var score = globalScore();
     var comps = getComponents();
-    var sq = getSQData(score);
+    var done = countAnswered();
+    // No verdict until every component is complete
+    var sq = done < 7
+      ? { cls: '', label: 'Not scored yet', inner: 'So far', sub: done === 0 ? 'Complete all 7 sections to see your result.' : done + ' of 7 sections complete. Finish them all to see your result.' }
+      : getSQData(score);
 
     // Gauge
     var scoreEl = document.getElementById('gauge-score');
@@ -1228,7 +1255,7 @@ const relatedTools = [
     if (timeInBed <= 0 || timeInBed > 14 * 60) {
       effDisplay.textContent = 'Please enter valid bedtime and wake time';
       effDisplay.className = 'efficiency-display';
-      state.effComp = 0;
+      state.effComp = -1;
       render();
       return;
     }

@@ -13,7 +13,7 @@ const faqs: FAQItem[] = [
   {
     question: 'What is the ideal room temperature for sleep?',
     answer: `<p>The <strong>National Sleep Foundation recommends 60–67°F (15.5–19.5°C)</strong> as the optimal bedroom temperature for most adults. This range supports your body's natural core temperature drop, which is a biological prerequisite for sleep onset and deep sleep maintenance.</p>
-<p>That said, "ideal" varies by individual. Age, bedding, sleepwear, and personal thermoregulation all shift the sweet spot. Infants and older adults tend to need slightly warmer rooms, while people who run hot may prefer the lower end of the range or even below 60°F.</p><p>For the full science — including what happens to REM sleep in a warm room and the warm bath paradox — read <a href="/blog/ideal-sleep-temperature">What Is the Ideal Sleep Temperature?</a></p>`,
+<p>That said, "ideal" varies by individual. Age, bedding, sleepwear, and personal thermoregulation all shift the sweet spot. Older adults tend to prefer slightly warmer rooms, babies have their own safety-based range, while people who run hot may prefer the lower end of the range or even below 60°F.</p><p>For the full science — including what happens to REM sleep in a warm room and the warm bath paradox — read <a href="/blog/ideal-sleep-temperature">What Is the Ideal Sleep Temperature?</a></p>`,
   },
   {
     question: 'Why does temperature affect sleep?',
@@ -27,8 +27,8 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'What temperature is best for baby sleep?',
-    answer: `<p>Infants cannot regulate their own body temperature as efficiently as adults, so they need a <strong>slightly warmer room: 68–72°F (20–22°C)</strong>. This is higher than the adult recommendation but still within a safe thermoneutral range.</p>
-<p>The AAP recommends keeping the room <strong>comfortable enough that an adult in light clothing would not feel cold</strong>. Avoid heavy blankets for babies under 12 months — use sleep sacks or wearable blankets instead, and dress the baby in one more layer than you'd wear comfortably. Overheating is a known risk factor for SIDS, so err on the cooler side of the 68–72°F range and check for signs of overheating (sweating, flushed skin, rapid breathing).</p>`,
+    answer: `<p>Infants cannot regulate their own body temperature as efficiently as adults, but that does not mean they need a hot room. UK safer-sleep guidance from the NHS and the Lullaby Trust recommends <strong>61–68°F (16–20°C)</strong>, with light bedding or a lightweight, well-fitting sleep bag.</p>
+<p><strong>Overheating is a known risk factor for SIDS</strong>, so a slightly cool room is safer than a warm one. Feel your baby's chest or the back of their neck: if the skin is hot or sweaty, remove a layer. Cool hands and feet are normal. Never use duvets, weighted blankets, electric blankets, or hot water bottles for a baby, and keep the cot away from heaters and direct sunlight. If you are unsure, ask your pediatrician, midwife, or health visitor.</p>`,
   },
   {
     question: 'How does humidity affect sleep?',
@@ -101,6 +101,7 @@ const relatedTools = [
           <option value="infant">Infant / Toddler (0–2)</option>
           <option value="older">Older Adult (65+)</option>
         </select>
+        <div class="infant-note" id="infant-note" hidden>For babies and toddlers we use a fixed safer-sleep range. Bedding, sleepwear, and comfort adjustments don't apply, because overheating raises the risk of SIDS.</div>
       </div>
 
       <div class="field">
@@ -249,7 +250,7 @@ const relatedTools = [
             <li>Core temp drops ~1–2°F at sleep onset (Harding et al., 2019)</li>
             <li>60–67°F is the NSF-recommended range for adults</li>
             <li>Thermal discomfort reduces SWS and REM duration</li>
-            <li>Infants need 68–72°F due to immature thermoregulation</li>
+            <li>Babies: 61–68°F (16–20°C) — overheating raises SIDS risk</li>
             <li>30–50% RH optimizes evaporative skin cooling</li>
           </ul>
         </div>
@@ -258,7 +259,7 @@ const relatedTools = [
           <table class="ref-table">
             <thead><tr><th>Group</th><th>Recommended</th></tr></thead>
             <tbody>
-              <tr><td>Infants / Toddlers</td><td class="mg">68–72°F / 20–22°C</td></tr>
+              <tr><td>Infants / Toddlers</td><td class="mg">61–68°F / 16–20°C</td></tr>
               <tr><td>Children (3–17)</td><td class="mg">65–70°F / 18–21°C</td></tr>
               <tr><td>Adults (18–64)</td><td class="mg">60–67°F / 15.5–19.5°C</td></tr>
               <tr><td>Older Adults (65+)</td><td class="mg">62–70°F / 16.5–21°C</td></tr>
@@ -351,6 +352,8 @@ const relatedTools = [
     padding-right: 2.25rem;
   }
   .field select:focus { border-color: var(--primary); }
+  .field select:disabled { opacity: 0.5; cursor: not-allowed; }
+  .infant-note { font-size: 0.78rem; color: var(--text-mid); margin-top: 0.5rem; line-height: 1.5; }
   .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
   .unit-toggle { display: flex; gap: 0.4rem; }
   .unit-btn {
@@ -570,6 +573,12 @@ const relatedTools = [
     const tendency = tendencySel.value;
     const partner  = partnerSel.value;
 
+    /* Infants: fixed safer-sleep range. Comfort inputs never move it. */
+    const isInfant = age === 'infant';
+    [beddingSel, sleepwearSel, tendencySel, partnerSel].forEach(function (el) { el.disabled = isInfant; });
+    document.getElementById('infant-note').hidden = !isInfant;
+    if (isInfant) { renderInfant(); return; }
+
     /* Base: NSF midpoint 63.5°F, range ±2 */
     let baseMid = 63.5;
     let rangeLo = 60, rangeHi = 67;
@@ -577,10 +586,7 @@ const relatedTools = [
     const adjustments = [];
 
     /* --- Age group --- */
-    if (age === 'infant') {
-      baseMid = 70; rangeLo = 68; rangeHi = 72;
-      adjustments.push({ factor: 'Infant thermoregulation', delta: +6.5, note: 'Infants need warmer rooms (68–72°F)' });
-    } else if (age === 'child') {
+    if (age === 'child') {
       baseMid = 67; rangeLo = 65; rangeHi = 70;
       adjustments.push({ factor: 'Child (3–17)', delta: +3.5, note: 'Children sleep comfortably slightly warmer than adults' });
     } else if (age === 'older') {
@@ -650,8 +656,8 @@ const relatedTools = [
     /* Clamp to reasonable range */
     baseMid = Math.max(55, Math.min(78, baseMid));
 
-    /* Final range: mid ± 2°F (narrower for infants: ±1.5) */
-    const halfRange = age === 'infant' ? 1.5 : 2;
+    /* Final range: mid ± 2°F */
+    const halfRange = 2;
     const finalLo = baseMid - halfRange;
     const finalHi = baseMid + halfRange;
     const rangeWidth = finalHi - finalLo;
@@ -704,25 +710,11 @@ const relatedTools = [
     tips.push({ type: 'general', text: 'Keep a hygrometer in your bedroom. Target 30–50% relative humidity alongside your temperature goal.' });
     tips.push({ type: 'general', text: 'Your core temperature naturally rises after ~4 AM. Set a programmable thermostat to rise 1–2°F in the early morning to match.' });
 
-    if (age === 'infant') {
-      tips.push({ type: 'warm', text: 'Check your baby for signs of overheating: sweating, flushed skin, or rapid breathing. Use a sleep sack instead of loose blankets.' });
-    }
     if (age === 'older') {
       tips.push({ type: 'general', text: 'Older adults lose core heat faster. Layering with a light blanket on top allows easy temperature self-regulation during the night.' });
     }
 
-    tipsList.innerHTML = tips.map(t => {
-      const iconMap = {
-        cool: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 12 2 16 6"/><line x1="12" y1="2" x2="12" y2="15"/><path d="M20 16.58A5 5 0 0 1 18 17H6a5 5 0 0 1-2-9.58"/></svg>`,
-        warm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
-        general: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-        partner: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
-      };
-      return `<div class="tip-item">
-        <div class="tip-dot ${t.type}">${iconMap[t.type] || iconMap.general}</div>
-        <span>${t.text}</span>
-      </div>`;
-    }).join('');
+    renderTips(tips);
 
     /* Partner compromise card */
     if (partner === 'partner-hot' || partner === 'partner-cold') {
@@ -744,6 +736,44 @@ const relatedTools = [
     } else {
       partnerCard.style.display = 'none';
     }
+  }
+
+  function renderTips(tips) {
+    tipsList.innerHTML = tips.map(t => {
+      const iconMap = {
+        cool: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 12 2 16 6"/><line x1="12" y1="2" x2="12" y2="15"/><path d="M20 16.58A5 5 0 0 1 18 17H6a5 5 0 0 1-2-9.58"/></svg>`,
+        warm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
+        general: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        partner: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+      };
+      return `<div class="tip-item">
+        <div class="tip-dot ${t.type}">${iconMap[t.type] || iconMap.general}</div>
+        <span>${t.text}</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* ---- Infants (0–2): fixed 16–20°C range, per NHS / Lullaby Trust ---- */
+  function renderInfant() {
+    const mid = 64.4;   /* 18°C */
+    const range = useF ? '61–68°F' : '16–20°C';
+    thermFill.style.height = (10 + ((mid - 55) / (78 - 55)) * 80).toFixed(1) + '%';
+    tempMain.textContent = range;
+    tempSub.textContent = useF ? '16–20°C' : '61–68°F';
+    tempRange.textContent = range;
+    statF.textContent = '61–68°F';
+    statC.textContent = '16–20°C';
+    statRangeWidth.textContent = useF ? '7°' : '4°';
+    breakdownList.innerHTML = '<div class="breakdown-row"><span class="factor">Safer-sleep guidance (NHS, Lullaby Trust)</span><span class="adj neutral">Fixed</span></div>';
+    breakdownTotal.innerHTML = '<span class="total-label">Final recommendation</span><span class="total-val">' + range + '</span>';
+    partnerCard.style.display = 'none';
+    renderTips([
+      { type: 'cool', text: 'Aim for a slightly cool room rather than a warm one. Overheating is a risk factor for SIDS.' },
+      { type: 'general', text: 'Feel your baby\'s chest or the back of their neck. If the skin is hot or sweaty, remove a layer. Cool hands and feet are normal.' },
+      { type: 'general', text: 'Use light bedding or a lightweight, well-fitting sleep bag. Never use duvets, weighted blankets, or weighted sleep sacks for a baby.' },
+      { type: 'general', text: 'Never use an electric blanket or hot water bottle, and keep the cot away from radiators, heaters, and direct sunlight.' },
+      { type: 'general', text: 'Place your baby on their back for every sleep, on a firm, flat surface, with no hat indoors.' }
+    ]);
   }
 
   /* ---- Unit toggle ---- */
