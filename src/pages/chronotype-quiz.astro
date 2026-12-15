@@ -27,7 +27,7 @@ const faqs: FAQItem[] = [
     question: 'How do I find my chronotype?',
     answer: `<p>The most reliable way to determine <strong>what your chronotype is</strong> is to assess your natural sleep timing on completely free days — days with no alarm clocks, obligations, or social pressure. The Munich ChronoType Questionnaire (MCTQ) uses your "mid-sleep on free days" (MSF) as its primary metric.</p>
 <p>Practically, this means asking: if you could sleep and wake whenever you wanted, what time would you naturally go to bed and get up? If that's 11 PM and 7 AM, your mid-sleep is 3 AM — a bear or mild wolf. If it's 9 PM and 5 AM, mid-sleep is 1 AM — a lion.</p>
-<p>This quiz uses a multi-question approach modeled on the MCTQ, covering sleep timing, alertness patterns, peak performance windows, and direct self-assessment. Answering honestly — especially imagining days free from alarms — gives the most accurate result.</p>`,
+<p>This quiz is our own, shorter set of questions covering sleep timing, alertness patterns, peak performance windows, and direct self-assessment. Answering honestly — especially imagining days free from alarms — gives the most accurate result.</p>`,
   },
   {
     question: 'Can your chronotype change over time?',
@@ -82,7 +82,7 @@ const relatedTools = [
       </span>
       <span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Roenneberg MCTQ
+        Chronotype research
       </span>
       <span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -160,7 +160,9 @@ const relatedTools = [
     <div class="science-card">
       <h2>The science behind this quiz</h2>
       <p>
-        This quiz is based on the <strong>Munich ChronoType Questionnaire (MCTQ)</strong>, developed
+        This quiz is our own and is not a validated test. The lion, bear, wolf, and dolphin types were
+        popularized by sleep specialist Michael Breus. The best-known research tool is the
+        <strong>Munich ChronoType Questionnaire (MCTQ)</strong>, developed
         by chronobiologist <strong>Till Roenneberg</strong> and colleagues at Ludwig Maximilian
         University of Munich. The MCTQ has been administered to over 200,000 participants worldwide
         and is the most widely used tool for measuring circadian phenotype in large populations.
@@ -195,7 +197,7 @@ const relatedTools = [
   <RelatedTools leadIn="Now that you know your type, put it to work:" tools={relatedTools} />
 
   <FAQ items={faqs} />
-  <CalcSchema name="Chronotype Quiz" description="Discover your chronotype in 3 minutes. Science-based quiz using the Roenneberg MCTQ framework. Find out if you're a Lion, Bear, Wolf, or Dolphin — and get your personalized daily schedule." slug="chronotype-quiz" />
+  <CalcSchema name="Chronotype Quiz" description="Discover your chronotype in 3 minutes. Find out if you're a Lion, Bear, Wolf, or Dolphin — and get your personalized daily schedule." slug="chronotype-quiz" />
   <Footer />
 </BaseLayout>
 

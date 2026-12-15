@@ -43,7 +43,7 @@ const faqs: FAQItem[] = [
 ];
 
 const relatedTools = [
-  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '20-item checklist across 5 categories' },
+  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '18-item checklist across 5 categories' },
   { slug: 'sleep-score-calculator', name: 'Sleep quality score', description: 'PSQI-based sleep quality assessment' },
   { slug: 'chronotype-quiz', name: 'Chronotype quiz', description: 'Lion, bear, wolf, or dolphin?' }
 ];
@@ -615,14 +615,14 @@ const relatedTools = [
     /* --- Sleepwear --- */
     let wearDelta = 0;
     if (wear === 'minimal') {
-      wearDelta = -1;
-      adjustments.push({ factor: 'Minimal sleepwear', delta: -1, note: 'Less clothing means more heat loss — keep room a touch cooler' });
-    } else if (wear === 'moderate') {
       wearDelta = +1;
-      adjustments.push({ factor: 'Moderate sleepwear', delta: +1, note: 'Pajama set adds insulation — room can be slightly warmer' });
+      adjustments.push({ factor: 'Minimal sleepwear', delta: +1, note: 'Less insulation — room can be slightly warmer' });
+    } else if (wear === 'moderate') {
+      wearDelta = -1;
+      adjustments.push({ factor: 'Moderate sleepwear', delta: -1, note: 'A pajama set adds insulation — keep the room slightly cooler' });
     } else if (wear === 'heavy') {
-      wearDelta = +2;
-      adjustments.push({ factor: 'Heavy sleepwear', delta: +2, note: 'Flannel/thick layers retain significant heat' });
+      wearDelta = -2;
+      adjustments.push({ factor: 'Heavy sleepwear', delta: -2, note: 'Flannel and thick layers hold in heat — cooler room needed' });
     } else {
       adjustments.push({ factor: 'Light sleepwear', delta: 0, note: 'T-shirt & shorts — standard baseline' });
     }
@@ -653,8 +653,13 @@ const relatedTools = [
       baseMid += partnerDelta;
     }
 
-    /* Clamp to reasonable range */
-    baseMid = Math.max(55, Math.min(78, baseMid));
+    /* Adjustments can stack, so keep the result in a sensible range for the age group */
+    const limits = age === 'child' ? [65, 70] : age === 'older' ? [66, 72] : [62, 68];
+    const limited = Math.max(limits[0], Math.min(limits[1], baseMid));
+    if (limited !== baseMid) {
+      adjustments.push({ factor: 'Kept within a sensible range', delta: limited - baseMid, note: 'Stops several adjustments adding up to a room that is too cold or too warm' });
+      baseMid = limited;
+    }
 
     /* Final range: mid ± 2°F */
     const halfRange = 2;

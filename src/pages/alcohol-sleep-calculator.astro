@@ -271,7 +271,7 @@ const relatedTools = [
         Sleep stage impacts are modeled from <strong>Ebrahim et al. (2013)</strong>, a meta-analysis of 27 studies examining alcohol's dose-dependent effects on sleep architecture. Low-dose alcohol (&lt;0.05 BAC) causes mild REM suppression; moderate doses (0.05–0.10) significantly fragment the second half of the night; high doses (&gt;0.10) cause severe REM suppression and substantially reduced sleep quality.
       </p>
 
-      <table class="drink-table">
+      <div class="table-scroll"><table class="drink-table">
         <thead>
           <tr><th>Drink type</th><th>Serving</th><th>Standard drinks</th><th>Alcohol (g)</th></tr>
         </thead>
@@ -281,7 +281,7 @@ const relatedTools = [
           <tr><td>Spirits (40% ABV)</td><td>1.5 oz</td><td class="mg">1.0</td><td>14g</td></tr>
           <tr><td>Cocktail (~15% ABV)</td><td>4 oz</td><td class="mg">~0.9</td><td>~13g</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="citation">
         Ebrahim, I. O., Shapiro, C. M., Williams, A. J., &amp; Fenwick, P. B. (2013). Alcohol and sleep I: Effects on normal sleep. <em>Alcoholism: Clinical and Experimental Research, 37(4), 539–549.</em>
@@ -301,6 +301,7 @@ const relatedTools = [
 </BaseLayout>
 
 <style is:global>
+  .table-scroll { overflow-x: auto; }
   /* ===== BREADCRUMB ===== */
   .breadcrumb {
     max-width: 920px; margin: 0 auto; padding: 1.25rem 2rem 0;
@@ -668,11 +669,11 @@ const relatedTools = [
   }
 
   function formatHour(h) {
-    h = ((h % 24) + 24) % 24;
+    h = ((Math.round(h * 60) / 60 % 24) + 24) % 24;
     var ampm = h >= 12 ? 'PM' : 'AM';
     var hh = Math.floor(h) % 12;
     if (hh === 0) hh = 12;
-    var mm = Math.round((h - Math.floor(h)) * 60);
+    var mm = Math.floor((h - Math.floor(h)) * 60 + 0.001);
     return hh + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ampm;
   }
 

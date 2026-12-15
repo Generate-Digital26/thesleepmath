@@ -13,7 +13,7 @@ const faqs: FAQItem[] = [
   {
     question: 'What is the best sleep schedule for night shift?',
     answer: `<p>The best night shift sleep schedule uses an <strong>anchor sleep block of 5–6 hours immediately after your shift ends</strong>, combined with an optional short nap (20–30 min) before the shift starts. For a shift ending at 7 AM, this means sleeping from roughly 7:30 AM to 1:30 PM, then adding a prophylactic nap around 6–7 PM before your next shift.</p>
-<p>Research by Boivin &amp; Boudreau (2014) shows that a consistent, predictable sleep window — even if it differs from the social norm — produces far better circadian adaptation than irregular sleep. The key is keeping the window stable on both work days and days off. Blackout curtains, a white noise machine, and a "do not disturb" phone profile are non-negotiable for daytime sleep quality.</p>`,
+<p>Research by Boivin &amp; Boudreau (2014) shows that a consistent, predictable sleep window — even if it differs from the social norm — produces far better circadian adaptation than irregular sleep. On days off, going to bed around 3 AM rather than returning to a normal daytime schedule makes the next run of nights easier. Blackout curtains, a white noise machine, and a "do not disturb" phone profile are non-negotiable for daytime sleep quality.</p>`,
   },
   {
     question: 'How do I adjust to rotating shifts?',
@@ -23,11 +23,11 @@ const faqs: FAQItem[] = [
   {
     question: 'Should I nap before a night shift?',
     answer: `<p>Yes — a <strong>prophylactic (pre-shift) nap of 20–30 minutes taken 1–2 hours before your shift starts</strong> is one of the most evidence-backed strategies for shift workers. It reduces sleepiness during the highest-risk hours of the shift (typically 3–5 AM) without causing significant sleep inertia if kept under 30 minutes.</p>
-<p>A longer 90-minute nap can provide a full sleep cycle's benefit but requires careful timing to avoid heavy sleep inertia at shift start. The NASA Fatigue Countermeasures Program found that even a 40-minute nap improved performance by 34% and alertness by 100%. Set an alarm, allow 5–10 minutes to wake fully, and avoid napping within 4 hours of your planned main sleep window to prevent fragmentation.</p>`,
+<p>A longer 90-minute nap can provide a full sleep cycle's benefit but requires careful timing to avoid heavy sleep inertia at shift start. NASA's study of long-haul flight crews found that a nap averaging 26 minutes improved performance by 34% and alertness by up to 54%. Set an alarm, allow 5–10 minutes to wake fully, and avoid napping within 4 hours of your planned main sleep window to prevent fragmentation.</p>`,
   },
   {
     question: 'How does shift work affect health?',
-    answer: `<p>Shift work — especially night shift and rotating schedules — is associated with a range of health effects driven by <strong>chronic circadian misalignment</strong>: the persistent mismatch between your internal biological clock and your behavioral schedule. The most well-documented risks include a 40% elevated risk of cardiovascular disease, increased rates of metabolic syndrome and type 2 diabetes, and impaired immune function.</p>
+    answer: `<p>Shift work — especially night shift and rotating schedules — is associated with a range of health effects driven by <strong>chronic circadian misalignment</strong>: the persistent mismatch between your internal biological clock and your behavioral schedule. The best-documented risks include about a 17% higher risk of cardiovascular disease events than day workers have (Torquati et al., 2018), increased rates of metabolic syndrome and type 2 diabetes, and impaired immune function.</p>
 <p>Wickwire et al. (2017) document that shift work sleep disorder (SWSD) affects 10–38% of shift workers and is characterized by insomnia during intended sleep and excessive sleepiness during the shift. The mechanisms involve chronic sleep deprivation layered on top of circadian misalignment — both independently harmful, and compounding each other. Structured sleep scheduling, strategic light use, and careful meal timing can mitigate but not eliminate these risks for workers who must maintain irregular schedules long-term.</p>`,
   },
   {
@@ -187,7 +187,7 @@ const relatedTools = [
         </div>
         <div class="stat-card s-mint">
           <div class="stat-num" id="stat-nap-time">19:30</div>
-          <div class="stat-label">pre-shift nap</div>
+          <div class="stat-label" id="stat-nap-label">pre-shift nap</div>
         </div>
         <div class="stat-card s-amber">
           <div class="stat-num" id="stat-caffeine-cutoff">02:00</div>
@@ -277,6 +277,12 @@ const relatedTools = [
       </div>
       <div class="citation" style="margin-top:0.5rem;">
         Wickwire, E.M., Geiger-Brown, J., Scharf, S.M., &amp; Drake, C.L. (2017). Shift work and shift work sleep disorder. <em>Chest, 151(5), 1156–1172.</em>
+      </div>
+      <div class="citation">
+        Torquati, L., Mielke, G.I., Brown, W.J., &amp; Kolbe-Alexander, T. (2018). Shift work and the risk of cardiovascular disease: A systematic review and meta-analysis including dose-response relationship. <em>Scandinavian Journal of Work, Environment &amp; Health, 44(3), 229–238.</em>
+      </div>
+      <div class="citation">
+        Smith, M.R., Fogg, L.F., &amp; Eastman, C.I. (2009). A compromise circadian phase position for permanent night work improves mood, fatigue, and performance. <em>Sleep, 32(11), 1481–1489.</em>
       </div>
     </div>
   </div>
@@ -676,26 +682,42 @@ const relatedTools = [
     // Caffeine half-life
     var halfLife = caffPref === 'sensitive' ? 8 : (caffPref === 'fast' ? 4 : 6);
 
-    // Sleep window: anchor sleep starts 30 min after arriving home, lasts 5.5-6h
-    var homeH      = endH + (parseFloat(commuteEl.value) || 0);
-    var sleepStart = homeH + 0.5;
-    var sleepEnd   = sleepStart + 5.75;
-    // Caffeine cutoff: halfLife hours before sleep such that 1/4 dose remains at sleep
+    // Where main sleep goes depends on the shift times, not just the label:
+    //   'day'   - night work: sleep after the shift, in the daytime
+    //   'late'  - shift ends in the evening: sleep after it, a normal night
+    //   'early' - early or daytime shift: sleep the night before
+    var commute   = parseFloat(commuteEl.value) || 0;
+    var homeH     = endH + commute;
+    var nightHrs  = 0;
+    for (var q = 0; q < shiftDur * 4; q++) if ((startH + q / 4) % 24 < 5) nightHrs += 0.25;
+    var mode = nightHrs >= 3 ? 'day' : (endH >= 20 || endH < 5 ? 'late' : 'early');
+
+    var sleepStart, sleepEnd;
+    if (mode === 'early') {
+      sleepEnd   = startH - commute - 1;   // up an hour before leaving
+      sleepStart = sleepEnd - 7.5;
+      if (sleepStart < 0) { sleepStart += 24; sleepEnd += 24; }
+    } else {
+      sleepStart = homeH + 0.5;
+      sleepEnd   = sleepStart + (mode === 'day' ? 5.75 : 7.5);
+    }
+    // Caffeine cutoff: one half-life before sleep, so about half the last dose remains
     var caffCutoff = sleepStart - halfLife;
 
-    // Prophylactic nap: 1.5h before shift start, 25-min nap
-    var napStart = startH - 2.0;
+    // Nap: 2h before a night shift, or soon after getting home from an early one
+    var napStart = mode === 'early' ? homeH + 0.5 : startH - 2.0;
+    var showNap  = mode === 'day' || (mode === 'early' && napStart % 24 >= 10 && napStart % 24 <= 15);
     var napEnd   = napStart + 0.4167; // ~25 min
 
-    // Melatonin: on arriving home, 30 min before sleep. Never before the drive home.
-    var melatoninTime = homeH;
+    // Melatonin: 30 min before sleep, always once home. Never before the drive home.
+    var melatoninTime = sleepStart - 0.5;
 
     // Light exposure: bright light during first half of shift (avoid light near sleep)
     var lightStart = startH;
     var lightEnd   = startH + shiftDur * 0.5;
-    // Avoid light window: last 2 hours of shift + commute home
-    var avoidLightStart = endH - 2;
-    var avoidLightEnd   = Math.max(endH + 1.5, sleepStart);
+    // Avoid light: last 2 hours of a night shift until sleep, otherwise the 2 hours before bed
+    var avoidLightStart = mode === 'day' ? endH - 2 : sleepStart - 2;
+    var avoidLightEnd   = sleepStart;
 
     // Meal windows: main meal at shift start, lighter snack mid-shift, avoid 2h pre-sleep
     var meal1Start = startH + 0.5;
@@ -718,28 +740,29 @@ const relatedTools = [
 
     // ---- Update stat cards ----
     statSleepStart.textContent = fmtTime(sleepStart);
-    var napDisplay = (shiftType === 'evening') ? 'N/A' : fmtTime(napStart);
+    var napDisplay = showNap ? fmtTime(napStart) : 'N/A';
     statNapTime.textContent = napDisplay;
+    document.getElementById('stat-nap-label').textContent = mode === 'early' ? 'afternoon nap' : 'pre-shift nap';
     statCaffCutoff.textContent = fmtTime(caffCutoff);
 
     // ---- Update timeline subtitle ----
     timelineSubtitle.textContent = 'Shift: ' + fmtRange(startH, endH) + ' · Sleep: ' + fmtRange(sleepStart, sleepEnd);
 
     // ---- Build timeline ----
-    buildTimeline(shiftType, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidLightStart, avoidLightEnd);
+    buildTimeline(showNap, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidLightStart, avoidLightEnd);
 
     // ---- Build day cards ----
-    buildDayCards(shiftType, daysOn, daysOff, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidLightStart, avoidLightEnd, caffCutoff, melatoninTime, meal1Start, meal1End, meal2Start, meal2End);
+    buildDayCards(mode, showNap, daysOn, daysOff, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidLightStart, avoidLightEnd, caffCutoff, melatoninTime, meal1Start, meal1End, meal2Start, meal2End);
 
     // ---- Transition card ----
-    buildTransition(shiftType, daysOff, sleepStart, sleepEnd, startH);
+    buildTransition(mode, daysOff);
 
     // ---- Warning ----
     warningText.textContent = meta.drowsyMsg;
   }
 
   // ---- Timeline builder ----
-  function buildTimeline(shiftType, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidStart, avoidEnd) {
+  function buildTimeline(showNap, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidStart, avoidEnd) {
     timelineBar.innerHTML = '';
 
     // Helper to add a segment
@@ -777,8 +800,8 @@ const relatedTools = [
     // Layer order: sleep, shift, nap, light, avoid
     addSeg(sleepStart, sleepDur, 'tl-sleep', 'Main sleep ' + fmtRange(sleepStart, sleepEnd));
     addSeg(startH, shiftDur, 'tl-shift', 'Shift ' + fmtRange(startH, endH));
-    if (shiftType !== 'evening') {
-      addSeg(napStart, napDur, 'tl-nap', 'Pre-shift nap');
+    if (showNap) {
+      addSeg(napStart, napDur, 'tl-nap', 'Nap');
     }
     addSeg(lightStart, lightDur, 'tl-light', 'Bright light exposure');
     addSeg(avoidStart, avoidDur, 'tl-avoid-light', 'Avoid bright light');
@@ -796,11 +819,11 @@ const relatedTools = [
     var legendItems = [
       { cls: 'tl-shift', label: 'Shift' },
       { cls: 'tl-sleep', label: 'Main sleep' },
-      { cls: 'tl-nap', label: 'Pre-shift nap' },
+      { cls: 'tl-nap', label: 'Nap' },
       { cls: 'tl-light', label: 'Bright light' },
       { cls: 'tl-avoid-light', label: 'Avoid light' },
     ];
-    if (shiftType === 'evening') {
+    if (!showNap) {
       legendItems = legendItems.filter(function(i) { return i.cls !== 'tl-nap'; });
     }
     timelineLegend.innerHTML = '';
@@ -818,14 +841,13 @@ const relatedTools = [
   }
 
   // ---- Day cards builder ----
-  function buildDayCards(shiftType, daysOn, daysOff, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidStart, avoidEnd, caffCutoff, melatoninTime, meal1S, meal1E, meal2S, meal2E) {
+  function buildDayCards(mode, showNap, daysOn, daysOff, startH, endH, sleepStart, sleepEnd, napStart, napEnd, lightStart, lightEnd, avoidStart, avoidEnd, caffCutoff, melatoninTime, meal1S, meal1E, meal2S, meal2E) {
     dayCardsEl.innerHTML = '';
 
     var totalDays = daysOn + daysOff;
 
     for (var d = 1; d <= totalDays; d++) {
       var isShiftDay = d <= daysOn;
-      var isLastShift = d === daysOn;
       var isFirstOff  = d === daysOn + 1;
 
       var tag = isShiftDay
@@ -845,24 +867,24 @@ const relatedTools = [
         html += dayRow('clock', 'Shift', '<strong>' + fmtRange(startH, endH) + '</strong> (' + Math.round(shiftDur) + 'h)', 'var(--primary)');
 
         // Main sleep
-        html += dayRow('moon', 'Anchor sleep', '<strong>' + fmtRange(sleepStart, sleepEnd) + '</strong> (5– 6h)', '#7c6aff');
+        html += dayRow('moon', 'Main sleep', '<strong>' + fmtRange(sleepStart, sleepEnd) + '</strong>' + (mode === 'day' ? ' (5–6h, after your shift)' : mode === 'late' ? ' (7.5h, after your shift)' : ' (7.5h, before your shift)'), '#7c6aff');
 
         // Pre-shift nap
-        if (shiftType !== 'evening') {
-          html += dayRow('zap', 'Pre-shift nap', '<strong>' + fmtRange(napStart, napEnd) + '</strong> (~25 min)', 'var(--sky)');
+        if (showNap) {
+          html += dayRow('zap', mode === 'early' ? 'Nap (optional)' : 'Pre-shift nap', '<strong>' + fmtRange(napStart, napEnd) + '</strong> (~25 min)', 'var(--sky)');
         }
 
         // Light exposure
         html += dayRow('sun', 'Bright light', '<strong>' + fmtRange(lightStart, lightEnd) + '</strong> (first half of shift)', 'var(--amber)');
 
         // Avoid light
-        html += dayRow('eye-off', 'Avoid light', '<strong>' + fmtRange(avoidStart, avoidEnd) + '</strong> (use blue-light glasses)', 'var(--text-soft)');
+        html += dayRow('eye-off', 'Avoid light', '<strong>' + fmtRange(avoidStart, avoidEnd) + '</strong>' + (mode === 'day' ? ' (wear blue-light glasses, but not dark lenses while driving)' : ' (dim lights and screens)'), 'var(--text-soft)');
 
         // Caffeine cutoff
-        html += dayRow('coffee', 'Caffeine cutoff', 'Last caffeine by <strong>' + fmtTime(caffCutoff) + '</strong>', 'var(--coral)');
+        html += dayRow('coffee', 'Caffeine cutoff', 'Last caffeine by <strong>' + fmtTime(caffCutoff) + '</strong> (about half of it will still be in your body at bedtime)', 'var(--coral)');
 
         // Melatonin
-        html += dayRow('pill', 'Melatonin 0.5mg', '<strong>' + fmtTime(melatoninTime) + '</strong> (once home, 30 min before sleep — never before driving)', 'var(--mint)');
+        html += dayRow('pill', 'Melatonin 0.5mg', '<strong>' + fmtTime(melatoninTime) + '</strong> (' + (mode === 'early' ? '' : 'once home, ') + '30 min before sleep — never before driving)', 'var(--mint)');
 
         // Meals
         html += dayRow('utensils', 'Meal 1 (main)', '<strong>' + fmtRange(meal1S, meal1E) + '</strong>', 'var(--mint)');
@@ -873,24 +895,24 @@ const relatedTools = [
         // Days off
         var offDayNum = d - daysOn;
 
-        // On first off-day, shift sleep later gradually
-        var offSleepDelay = isFirstOff ? 0 : Math.min(offDayNum - 1, 3) * 1.5;
-        var offSleepStart = sleepStart + offSleepDelay;
-        var offSleepEnd   = sleepEnd + offSleepDelay;
+        // Night work: go to bed late (about 3 AM) on days off, halfway between day and
+        // night life, as in Smith & Eastman's "compromise" schedule. Otherwise keep it steady.
+        var offSleepStart = mode === 'day' ? 3 : sleepStart;
+        var offSleepEnd   = mode === 'day' ? 11 : sleepEnd;
 
-        html += dayRow('moon', 'Sleep window', '<strong>' + fmtRange(offSleepStart, offSleepEnd) + '</strong>' + (isFirstOff ? ' (same as shift)' : ' (+' + (offDayNum > 1 ? (offDayNum - 1) * 1.5 + 'h later' : 'same') + ')'), '#7c6aff');
-        html += dayRow('sun', 'Morning light', isFirstOff ? 'Maintain blackout curtains, avoid early light' : ('<strong>' + fmtTime(offSleepEnd) + '</strong> – bright light to re-anchor daytime'), 'var(--amber)');
+        if (mode === 'day' && isFirstOff) {
+          html += dayRow('moon', 'After your shift', 'Sleep <strong>' + fmtRange(sleepStart, sleepEnd) + '</strong> as usual', '#7c6aff');
+        }
+        html += dayRow('moon', 'Sleep window', '<strong>' + fmtRange(offSleepStart, offSleepEnd) + '</strong>' + (mode === 'day' ? (isFirstOff ? ' (that night)' : ' (a late night, so nights are easier to return to)') : ' (same as work days)'), '#7c6aff');
+        html += dayRow('sun', 'Light after waking', 'Get bright light from <strong>' + fmtTime(offSleepEnd) + '</strong>' + (mode === 'day' ? '. Keep blackout curtains closed until then' : ''), 'var(--amber)');
 
         if (offDayNum >= 2) {
-          html += dayRow('zap', 'Nap (optional)', 'Short 20-min nap if needed, before <strong>' + fmtTime(offSleepStart - 4) + '</strong>', 'var(--sky)');
+          html += dayRow('zap', 'Nap (optional)', '20 min if needed, no later than <strong>' + fmtTime(offSleepStart - 8) + '</strong>', 'var(--sky)');
         }
 
         html += dayRow('coffee', 'Caffeine', 'Resume normal caffeine timing; cutoff by <strong>' + fmtTime(offSleepStart - 6) + '</strong>', 'var(--coral)');
-        html += dayRow('utensils', 'Meals', 'Gradually shift meal times toward daytime schedule', 'var(--mint)');
+        html += dayRow('utensils', 'Meals', 'Eat during your waking hours and keep the last 2 hours before bed light', 'var(--mint)');
 
-        if (isLastShift) {
-          html += dayRow('alert', 'Note', 'Last shift day — avoid extra sleep debt tonight', 'var(--amber)');
-        }
       }
 
       html += '</div></div>';
@@ -922,35 +944,35 @@ const relatedTools = [
   }
 
   // ---- Transition tips builder ----
-  function buildTransition(shiftType, daysOff, sleepStart, sleepEnd, shiftStartH) {
+  function buildTransition(mode, daysOff) {
     transitionContent.innerHTML = '';
 
     var tips = [];
 
-    if (shiftType === 'night' || shiftType === 'rotating') {
+    if (mode === 'day') {
       tips.push({
         icon: 'sun',
         color: 'var(--amber)',
-        text: 'On your first day off, keep the same sleep window as your last shift day. Abruptly switching to a night schedule confuses the clock and creates social jet lag.'
+        text: 'After your last night shift, sleep as usual when you get home. Then go to bed late that night, around 3 AM.'
       });
       tips.push({
         icon: 'moon',
         color: 'var(--primary)',
-        text: 'Shift your sleep window by no more than 2 hours per off-day toward a daytime schedule. A gradual transition prevents the acute misalignment that causes next-shift drowsiness.'
+        text: 'If you go back to nights after your days off, keep the late bedtime rather than returning to a normal daytime schedule. Lab studies by Smith and Eastman found this halfway schedule improved performance on night shifts. If you are changing to day shifts, move your bedtime earlier instead.'
       });
       tips.push({
         icon: 'sun',
         color: 'var(--amber)',
-        text: 'Use bright morning light from Day 2 of your time off to advance the clock back toward day orientation. Aim for 30–60 minutes outdoors or with a light box within 30 minutes of waking.'
+        text: 'On days off, keep the bedroom dark until you wake up, then get outside. Early-morning light pulls your clock back toward daytime and makes the next night shift harder.'
       });
       if (daysOff >= 3) {
         tips.push({
           icon: 'zap',
           color: 'var(--sky)',
-          text: 'With ' + daysOff + ' days off, you have enough time for significant clock recovery. Prioritize consistent sleep/wake times over those days rather than "catching up" with long irregular sleep.'
+          text: 'With ' + daysOff + ' days off, consistent sleep and wake times matter more than "catching up" with long, irregular sleep.'
         });
       }
-    } else if (shiftType === 'early') {
+    } else if (mode === 'early') {
       tips.push({
         icon: 'moon',
         color: 'var(--primary)',
@@ -978,7 +1000,7 @@ const relatedTools = [
     tips.push({
       icon: 'coffee',
       color: 'var(--coral)',
-      text: 'Reset caffeine use on your first off-day. Keep caffeine to morning hours (relative to your wake time) and avoid it after midday to ensure good quality sleep regardless of schedule.'
+      text: 'Reset caffeine use on your first off-day. Keep it to the first half of your waking day, and stop at least 6 hours before bed.'
     });
 
     tips.forEach(function(tip) {
@@ -989,6 +1011,13 @@ const relatedTools = [
       transitionContent.appendChild(div);
     });
   }
+
+  // Choosing a shift type fills in typical times for it, which can then be edited
+  var DEFAULT_TIMES = { night: ['22:00', '06:00'], early: ['05:00', '13:00'], evening: ['14:00', '22:00'] };
+  shiftTypeEl.addEventListener('change', function () {
+    var t = DEFAULT_TIMES[shiftTypeEl.value];
+    if (t) { shiftStartEl.value = t[0]; shiftEndEl.value = t[1]; }
+  });
 
   // ---- Event listeners ----
   [shiftTypeEl, shiftStartEl, shiftEndEl, commuteEl, daysOnEl, daysOffEl, caffPrefEl].forEach(function(el) {

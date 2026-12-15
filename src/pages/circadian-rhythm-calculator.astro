@@ -20,7 +20,7 @@ const faqs: FAQItem[] = [
     question: 'When is my energy peak?',
     answer: `<p>Your peak cognitive alertness window typically falls <strong>2–4 hours after your natural wake time</strong>, once the morning cortisol surge has peaked and core body temperature is rising steadily.</p>
 <p>For the average Bear chronotype waking at 7:00 AM, this places peak alertness around <strong>9:00–11:00 AM</strong>. This window is characterized by the highest levels of cortisol, serotonin, and norepinephrine — neurotransmitters that support focused attention, working memory, and executive function.</p>
-<p>A secondary performance window often appears in the late afternoon for most chronotypes, roughly <strong>wake + 9–10 hours</strong>, when core body temperature reaches its daily maximum. Reaction time and physical coordination are at their best during this window. The exact timing shifts with chronotype: Lion types peak 1–2 hours earlier, Wolf types 1–2 hours later.</p>`,
+<p>A secondary performance window often appears in the late afternoon for most chronotypes, roughly <strong>wake + 9–10 hours</strong>, when core body temperature reaches its daily maximum. Reaction time and physical coordination are at their best during this window. The exact timing shifts with chronotype: By the clock, Lion types peak 1–2 hours earlier and Wolf types 1–2 hours later. Most of that difference is already in your wake time, so this calculator only adds or subtracts a further 30 minutes at most.</p>`,
   },
   {
     question: 'How does light affect circadian rhythm?',
@@ -116,10 +116,10 @@ const relatedTools = [
       <div class="field">
         <label for="chronotype">Chronotype</label>
         <select id="chronotype">
-          <option value="lion">Early Bird / Lion (-1h)</option>
-          <option value="bear" selected>Average / Bear (0h)</option>
-          <option value="wolf">Night Owl / Wolf (+2h)</option>
-          <option value="dolphin">Light Sleeper / Dolphin (variable)</option>
+          <option value="lion">Early Bird / Lion</option>
+          <option value="bear" selected>Average / Bear</option>
+          <option value="wolf">Night Owl / Wolf</option>
+          <option value="dolphin">Light Sleeper / Dolphin</option>
         </select>
       </div>
 
@@ -197,7 +197,7 @@ const relatedTools = [
       <div class="formula-box">
         <div class="formula-main">Circadian event time = Wake time + offset + chronotype shift</div>
         <div class="formula-desc">
-          Offsets: Cortisol peak +0.5h · Peak alertness +3h · Best coordination +5h · Afternoon dip +7h · Body temp peak +11h · DLMO +14h · Temp minimum −2h
+          Offsets: Cortisol peak +0.5h · Peak alertness +3h · Best coordination +5h · Afternoon dip +7h · Body temp peak +11h · DLMO +14h · Temp minimum −2h · Chronotype: Lion −0.5h, Wolf +0.5h
         </div>
       </div>
       <div class="citation">
@@ -481,11 +481,13 @@ const relatedTools = [
   var nowWrap        = document.getElementById('timeline-now-wrap');
   var nowLabel       = document.getElementById('timeline-now-label');
 
-  /* ---- Chronotype data ---- */
+  /* ---- Chronotype data ----
+   * The wake time entered already reflects most of a chronotype's earliness or
+   * lateness, so shift (hours) is only a small extra adjustment. */
   var chronotypeData = {
     lion: {
       label: 'Lion',
-      shift: -1,
+      shift: -0.5,
       desc: 'The early riser (~15% of people). Lions wake naturally early, peak in the morning, and tire by evening. Genetic variants in PER3 and CLOCK genes contribute to this advanced phase.',
     },
     bear: {
@@ -495,12 +497,12 @@ const relatedTools = [
     },
     wolf: {
       label: 'Wolf',
-      shift: 2,
+      shift: 0.5,
       desc: 'The night owl (~20% of people). Wolves have a delayed circadian phase — they come alive in the evening and struggle with early mornings. Often linked to longer intrinsic clock periods.',
     },
     dolphin: {
       label: 'Dolphin',
-      shift: 0.5,
+      shift: 0,
       desc: 'The light, irregular sleeper (~10% of people). Dolphins are sensitive to sleep disruption, often anxious sleepers who wake easily. Schedule flexibility matters more than fixed offsets.',
     },
   };
@@ -571,7 +573,7 @@ const relatedTools = [
     {
       id: 'tempmin',
       name: 'Core temperature minimum',
-      desc: 'Lowest body temperature of the 24h cycle, 2h before natural waking. Deepest sleep stage.',
+      desc: 'Lowest body temperature of the 24h cycle, about 2h before natural waking. Sleepiness is at its strongest.',
       offsetBase: -2,
       shiftFactor: 1,
       color: '#4a4560',
@@ -583,7 +585,7 @@ const relatedTools = [
   /* ---- Timeline segment definitions ---- */
   /* Each segment: label, duration in hours relative to wake, base offset, color */
   var segmentDefs = [
-    { label: 'Sleep',         offsetBase: -9,  dur: 7,  color: '#1e1b2e', shiftFactor: 1 },
+    { label: 'Sleep',         offsetBase: -8,  dur: 8,  color: '#1e1b2e', shiftFactor: 1 },
     { label: 'Rising',        offsetBase: 0,   dur: 2,  color: '#fde68a', shiftFactor: 0.5 },
     { label: 'Peak',          offsetBase: 2,   dur: 4,  color: '#10b981', shiftFactor: 1 },
     { label: 'Good',          offsetBase: 6,   dur: 1,  color: '#86efac', shiftFactor: 1 },

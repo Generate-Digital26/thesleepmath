@@ -13,12 +13,12 @@ const faqs: FAQItem[] = [
   {
     question: 'How does screen time affect sleep?',
     answer: `<p>Screens emit blue-wavelength light (460–480 nm) that directly stimulates melanopsin-containing retinal ganglion cells (ipRGCs) in your eyes. These cells send signals to the suprachiasmatic nucleus — your brain's master clock — and suppress the release of melatonin from the pineal gland.</p>
-<p>Melatonin is often called the "darkness hormone" because your body normally starts releasing it 1–2 hours before your natural bedtime. Screen light delays this release, which pushes back your sleep window and reduces overall sleep duration. A landmark 2011 study by Gooley et al. found that even room-intensity light before bed suppressed melatonin by over 50% and delayed the melatonin onset by about 90 minutes.</p>`,
+<p>Melatonin is often called the "darkness hormone" because your body normally starts releasing it 1–2 hours before your natural bedtime. Screen light delays this release, which pushes back your sleep window and reduces overall sleep duration. Gooley et al. (2011) found that ordinary room light before bed, compared with dim light, delayed melatonin in 99% of people and shortened its nightly duration by about 90 minutes.</p>`,
   },
   {
     question: 'When should I stop looking at screens before bed?',
     answer: `<p>General sleep medicine guidelines recommend stopping bright screen use <strong>1–2 hours before bedtime</strong>, but the ideal cutoff depends heavily on your specific device, brightness level, and whether you use blue light filters.</p>
-<p>A phone at full brightness held 12 inches away produces roughly 80–100 melanopic lux — well above the ~30 lux threshold associated with significant melatonin suppression. At low brightness with night mode enabled, the same phone can drop to 15–20 melanopic lux, which is below that threshold. This calculator personalizes the cutoff based on your actual setup rather than a one-size-fits-all rule.</p>`,
+<p>An expert consensus led by Brown et al. (2022) recommends keeping light at your eyes to <strong>10 melanopic lux or less, starting at least 3 hours before bed</strong>. On this calculator's estimates, a phone at medium brightness gives about 90 melanopic lux, and low brightness with night mode brings that down to about 16, which is much closer to the target but still above it. This calculator personalizes the cutoff based on your actual setup rather than a one-size-fits-all rule.</p>`,
   },
   {
     question: 'Do blue light glasses actually work?',
@@ -45,7 +45,7 @@ const faqs: FAQItem[] = [
 
 const relatedTools = [
   { slug: 'light-exposure-calculator', name: 'Light exposure guide', description: 'Sunrise-aware light therapy timing' },
-  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '20-item checklist across 5 categories' },
+  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '18-item checklist across 5 categories' },
   { slug: 'caffeine-cutoff-calculator', name: 'Caffeine cutoff', description: 'Your last safe time for coffee tonight' }
 ];
 ---
@@ -139,11 +139,11 @@ const relatedTools = [
         <div class="lux-bar-wrap">
           <div class="lux-bar-track">
             <div class="lux-bar-fill" id="lux-bar-fill"></div>
-            <div class="lux-bar-threshold" id="lux-threshold-marker" title="30 lux suppression threshold"></div>
+            <div class="lux-bar-threshold" id="lux-threshold-marker" title="10 lux evening target"></div>
           </div>
           <div class="lux-bar-labels">
             <span>0</span>
-            <span>30 lux threshold</span>
+            <span>10 lux target</span>
             <span>100+</span>
           </div>
         </div>
@@ -191,7 +191,7 @@ const relatedTools = [
         <div class="suppression-bars" id="suppression-bars">
           <!-- rendered by JS -->
         </div>
-        <div class="suppression-note">Estimated % melatonin suppression based on melanopic lux exposure duration. Based on Gooley et al. dose-response data.</div>
+        <div class="suppression-note">Estimated % melatonin suppression based on melanopic lux exposure duration. This is our own simplified model, not a measurement. Real responses vary a lot between people.</div>
       </div>
 
       <!-- DEVICE COMPARISON -->
@@ -235,15 +235,14 @@ const relatedTools = [
       <div class="formula-box">
         <div class="formula-main">Suppression ≈ 1 − e<sup>−k × E × t</sup></div>
         <div class="formula-desc">
-          E = melanopic lux · t = exposure duration (hrs) · k = sensitivity constant (~0.012) · based on Gooley et al. dose-response curve
+          E = melanopic lux · t = exposure duration (hrs) · k = 0.0035, chosen so 2 hours at 100 melanopic lux gives about 50% · a simplified model for illustration
         </div>
       </div>
 
       <p>
-        The <strong>melanopic lux</strong> values used in this calculator are derived from published spectral power distribution
-        data for common consumer display technologies (LCD, OLED, AMOLED) combined with inverse-square-law
-        attenuation for viewing distance. The suppression threshold of ~30 melanopic lux for "significant"
-        melatonin suppression comes directly from Gooley et al. (2011).
+        The <strong>melanopic lux</strong> values used in this calculator are rough estimates for each type of device at its usual
+        viewing distance. They are not measurements of your screen, and many devices will be dimmer. The target of 10 melanopic lux
+        in the evening comes from the expert recommendations in Brown et al. (2022).
       </p>
 
       <table class="device-table">
@@ -252,14 +251,14 @@ const relatedTools = [
             <th>Device</th>
             <th>Typical distance</th>
             <th>Melanopic lux (med. bright)</th>
-            <th>Threshold exceeded?</th>
+            <th>Above 10 lux target?</th>
           </tr>
         </thead>
         <tbody>
           <tr><td>Smartphone</td><td>12 in</td><td class="lux-val">80–100</td><td class="exceed yes">Yes</td></tr>
           <tr><td>Tablet</td><td>18 in</td><td class="lux-val">50–80</td><td class="exceed yes">Yes</td></tr>
           <tr><td>Laptop</td><td>24 in</td><td class="lux-val">40–60</td><td class="exceed yes">Yes</td></tr>
-          <tr><td>Television</td><td>6 ft</td><td class="lux-val">15–30</td><td class="exceed borderline">Borderline</td></tr>
+          <tr><td>Television</td><td>6 ft</td><td class="lux-val">15–30</td><td class="exceed yes">Yes, slightly</td></tr>
           <tr><td>E-reader</td><td>14 in</td><td class="lux-val">5–10</td><td class="exceed no">Usually not</td></tr>
         </tbody>
       </table>
@@ -268,6 +267,10 @@ const relatedTools = [
         <div class="citation">
           Gooley, J. J., et al. (2011). Exposure to Room Light before Bedtime Suppresses Melatonin Onset and Shortens Melatonin Duration in Humans.
           <em>Journal of Clinical Endocrinology &amp; Metabolism, 96(3), E463–E472.</em>
+        </div>
+        <div class="citation">
+          Brown, T. M., et al. (2022). Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults.
+          <em>PLOS Biology, 20(3), e3001571.</em>
         </div>
         <div class="citation">
           Chang, A. M., et al. (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness.
@@ -556,24 +559,23 @@ const relatedTools = [
     glasses:   0.60
   };
 
-  // Suppression threshold (melanopic lux) per Gooley et al.
-  var THRESHOLD_LUX = 30;
+  // Suppression threshold (melanopic lux): evening maximum from Brown et al. 2022
+  var THRESHOLD_LUX = 10;
 
   // Hours before bed recommended per lux level band
-  // Using: hours = ln(lux / 30) / 0.7 clamp 0.5–3
+  // Our own rule of thumb: about 40 min per doubling above the target, 0.5–3h
   function calcCutoffHours(lux) {
     if (lux <= THRESHOLD_LUX) return 0; // below threshold = low risk
-    // Derived from Gooley dose-response: roughly 30 min per doubling above threshold
     var h = Math.log(lux / THRESHOLD_LUX) / Math.log(2) * 0.65;
     return Math.min(Math.max(h, 0.5), 3.0);
   }
 
   // Estimate melatonin suppression % at a given lux for a given duration (hrs)
-  // Based on Gooley sigmoid dose-response
+  // Simplified illustrative model, not fitted to any one study
   function suppressionPct(lux, durationHrs) {
     if (lux <= 0) return 0;
     // Sensitivity constant derived to match ~50% suppression at 100 lux, 2 hrs
-    var k = 0.015;
+    var k = 0.0035;
     var effective = lux * durationHrs;
     var s = 1 - Math.exp(-k * effective);
     return Math.min(Math.round(s * 100), 95);
@@ -618,8 +620,8 @@ const relatedTools = [
     badge.className = 'lux-badge';
     if (lux <= THRESHOLD_LUX) {
       badge.classList.add('safe');
-      badge.textContent = 'Below threshold';
-    } else if (lux <= 60) {
+      badge.textContent = 'Within target';
+    } else if (lux <= 50) {
       badge.classList.add('moderate');
       badge.textContent = 'Moderate';
     } else {
@@ -692,7 +694,7 @@ const relatedTools = [
       {
         always: true,
         icon: 'M12 3v1m0 16v1M4.22 4.22l.71.71m12.73 12.73.71.71M1 12h2m18 0h2M4.22 19.78l.71-.71M18.36 5.64l.71-.71',
-        text: 'Reduce brightness to the lowest comfortable level — even 30% less brightness cuts blue light exposure by roughly half.',
+        text: 'Reduce brightness to the lowest comfortable level — halving the light your screen gives off halves what reaches your eyes.',
         color: '#38b6ff'
       },
       {
@@ -710,7 +712,7 @@ const relatedTools = [
       {
         show: device !== 'tv' && device !== 'ereader',
         icon: 'M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8 21h8m-4-4v4',
-        text: 'Switch to a TV or e-reader for evening media. At 6 feet, TV light is often below the melatonin suppression threshold.',
+        text: 'Switch to a TV or e-reader for evening media. At 6 feet, far less TV light reaches your eyes than from a phone held close.',
         color: '#10b981'
       },
       {
@@ -764,13 +766,13 @@ const relatedTools = [
       labelEl.textContent = 'Your setup is low-risk';
       timeEl.textContent = 'Low';
       periodEl.textContent = 'Risk';
-      subEl.innerHTML = 'At <strong>' + lux + ' melanopic lux</strong>, your setup is below the ' + THRESHOLD_LUX + ' lux suppression threshold. You can use this device close to bedtime with minimal melatonin impact.';
+      subEl.innerHTML = 'At <strong>' + lux + ' melanopic lux</strong>, your setup is within the ' + THRESHOLD_LUX + ' lux evening target. Its light should have little effect on melatonin, though what you watch or read can still keep you awake.';
     } else if (cutoffHrs <= 1) {
       hero.classList.add('state-low');
       labelEl.textContent = 'Stop screens by';
       timeEl.textContent = formatted.time;
       periodEl.textContent = formatted.period;
-      subEl.innerHTML = 'That\'s <strong>' + cutoffHrs.toFixed(1) + ' hr</strong> before bedtime. Your setup has moderate blue light output — a brief buffer is sufficient.';
+      subEl.innerHTML = 'That\'s <strong>' + cutoffHrs.toFixed(1) + ' hr</strong> before bedtime. Your setup is a little above the 10 lux evening target, so a short break is enough.';
     } else if (cutoffHrs <= 2) {
       hero.classList.add('state-medium');
       labelEl.textContent = 'Stop screens by';
@@ -789,7 +791,7 @@ const relatedTools = [
     document.getElementById('stat-lux').textContent = lux;
     var suppAtBed = suppressionPct(lux, 1); // estimate for ~1 hr of use
     document.getElementById('stat-suppression').textContent = suppAtBed + '%';
-    document.getElementById('stat-cutoff-hrs').textContent = cutoffHrs > 0 ? cutoffHrs.toFixed(1) + 'h' : '<1h';
+    document.getElementById('stat-cutoff-hrs').textContent = cutoffHrs > 0 ? cutoffHrs.toFixed(1) + 'h' : '0h';
 
     // Change s-coral to s-mint if low risk
     var suppCard = document.querySelector('.stat-card.s-coral');

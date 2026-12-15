@@ -18,7 +18,7 @@ const faqs: FAQItem[] = [
   {
     question: 'How much lux is needed to affect the circadian rhythm?',
     answer: `<p>The circadian system is far more demanding than ordinary vision — your eyes can see perfectly well in 100 lux indoor light, but meaningful circadian entrainment requires substantially more. Research consistently points to <strong>1,000–10,000 lux</strong> as the effective therapeutic range. Outdoor daylight ranges from roughly 1,000 lux on an overcast winter morning to over 100,000 lux in direct summer sunlight. The canonical clinical dose is <strong>10,000 lux for 20–30 minutes</strong>, which produces robust circadian phase advances and melatonin suppression. Alternatively, lower intensity (2,500 lux) for longer duration (1–2 hours) achieves a comparable biological effect.</p>
-<p><strong>Gooley et al. (2011)</strong> demonstrated that even ordinary room light (~100–200 lux) can suppress melatonin by over 50% when exposure occurs in the hours before bedtime — a reminder that the same system that requires thousands of lux to advance your clock in the morning is highly sensitive to unwanted light in the evening. For circadian benefit in the morning, typical indoor office lighting (200–500 lux) is insufficient; you need to either go outside, sit by a bright window, or use a certified 10,000-lux light therapy box positioned 12–24 inches from your face.</p>`,
+<p><strong>Gooley et al. (2011)</strong> showed that ordinary room light (under 200 lux) before bed delayed melatonin and shortened its nightly duration by about 90 minutes compared with dim light — a reminder that the same system that requires thousands of lux to advance your clock in the morning is highly sensitive to unwanted light in the evening. For circadian benefit in the morning, typical indoor office lighting (200–500 lux) is insufficient; you need to either go outside, sit by a bright window, or use a certified 10,000-lux light therapy box positioned 12–24 inches from your face.</p>`,
   },
   {
     question: 'What should I look for in a light therapy box?',
@@ -38,7 +38,7 @@ const faqs: FAQItem[] = [
   {
     question: 'How does seasonal light variation affect sleep and light therapy needs?',
     answer: `<p>Seasonal variation in light exposure is one of the most powerful drivers of circadian and mood dysregulation in humans living above mid-latitudes. In summer, sunrise occurs early (often before 5–6 AM), days are long, and most people receive ample morning light naturally. In winter, sunrise is delayed to 7–8 AM or later, days are short, sun angle is low (meaning less UV and less intensity even at solar noon), and many people commute in darkness both ways. The result is a systematic reduction in total daily light exposure that blunts the morning entrainment signal, delays circadian timing, and in susceptible individuals triggers Seasonal Affective Disorder. Even in people without clinical SAD, winter is associated with longer sleep duration, increased sleep inertia, and lower daytime energy.</p>
-<p>The practical implication is that light therapy needs scale with latitude and season. At 35° latitude (roughly Los Angeles or Barcelona), winter sunrise is around 7 AM — slightly inconvenient but manageable with outdoor light. At 55° latitude (Stockholm, Moscow), winter sunrise may be after 9 AM, making a light box essentially mandatory for anyone who wakes before 8 AM. Duration should also increase in winter: <strong>Terman &amp; Terman (2005)</strong> found that 30 minutes at 10,000 lux was sufficient in mild cases, but 45–60 minutes produced better outcomes for patients with severe winter SAD. This calculator adjusts recommendations based on your latitude and season to account for actual solar availability at your location and time of year.</p>`,
+<p>The practical implication is that light therapy needs scale with latitude and season. At 35° latitude (roughly Los Angeles or Tokyo), winter sunrise is around 7 AM — slightly inconvenient but manageable with outdoor light. At 55° latitude (Copenhagen, Moscow), winter sunrise can be close to 9 AM, making a light box essentially mandatory for anyone who wakes before 8 AM. Duration should also increase in winter: <strong>Terman &amp; Terman (2005)</strong> found that 30 minutes at 10,000 lux was sufficient in mild cases, but 45–60 minutes produced better outcomes for patients with severe winter SAD. This calculator adjusts recommendations based on your latitude and season to account for actual solar availability at your location and time of year.</p>`,
   },
 ];
 
@@ -130,8 +130,8 @@ const relatedTools = [
           <option value="30">30°N — Houston, Cairo, Shanghai</option>
           <option value="25">25°N — Miami, Riyadh, Taipei</option>
           <option value="0">0° — Singapore, Quito, Nairobi</option>
-          <option value="-25">25°S — Sydney, São Paulo, Johannesburg</option>
-          <option value="-35">35°S — Buenos Aires, Cape Town, Melbourne</option>
+          <option value="-25">25°S — São Paulo, Johannesburg, Brisbane</option>
+          <option value="-35">35°S — Sydney, Buenos Aires, Cape Town</option>
           <option value="manual">Enter sunrise time manually</option>
         </select>
       </div>
@@ -148,6 +148,14 @@ const relatedTools = [
           <option value="summer">Summer (Jun–Aug)</option>
           <option value="fall">Fall (Sep–Nov)</option>
           <option value="winter">Winter (Dec–Feb)</option>
+        </select>
+      </div>
+
+      <div class="field" id="dst-field">
+        <label for="dst">Daylight saving time in effect?</label>
+        <select id="dst">
+          <option value="0">No</option>
+          <option value="1">Yes — clocks are 1 hour ahead</option>
         </select>
       </div>
 
@@ -278,7 +286,7 @@ const relatedTools = [
       </div>
 
       <p>
-        This calculator estimates local sunrise using a simplified solar declination model accurate to ±20 minutes under typical conditions.
+        This calculator estimates local sunrise using a simplified solar declination model for the middle of the season you choose. Your real sunrise can differ by 30 minutes or more, depending on the date and where you are in your time zone.
         For precision planning, cross-reference with your local weather service. The <strong>recommended light window</strong> is
         computed as: wake time + 30 min (to allow initial alerting), extending for the duration appropriate to your lux source.
         The <strong>avoid-light window</strong> is fixed at 2 hours before your implied bedtime (derived from target wake time minus
@@ -581,9 +589,23 @@ const relatedTools = [
   }
 
   // Approximate day-of-year from season
-  function getDayOfYear(season) {
-    var map = { spring: 90, summer: 172, fall: 265, winter: 355 };
-    return map[season] || 172;
+  function getDayOfYear(season, latDeg) {
+    // Middle of each northern season; southern seasons fall half a year later
+    var map = { spring: 106, summer: 197, fall: 289, winter: 15 };
+    var day = map[season] || 197;
+    return latDeg < 0 ? (day + 182) % 365 : day;
+  }
+
+  // Label the seasons with the right months for the hemisphere
+  var MONTHS = { spring: ['Mar–May', 'Sep–Nov'], summer: ['Jun–Aug', 'Dec–Feb'], fall: ['Sep–Nov', 'Mar–May'], winter: ['Dec–Feb', 'Jun–Aug'] };
+  function labelSeasons(south) {
+    Array.prototype.forEach.call(document.getElementById('season').options, function (o) {
+      o.textContent = o.value.charAt(0).toUpperCase() + o.value.slice(1) + ' (' + MONTHS[o.value][south ? 1 : 0] + ')';
+    });
+  }
+  function currentSeason(south) {
+    var i = Math.floor(((new Date().getMonth() + 1) % 12) / 3); // 0 = Dec–Feb
+    return ['winter', 'spring', 'summer', 'fall'][(i + (south ? 2 : 0)) % 4];
   }
 
   function formatTime12(decimalHours) {
@@ -631,7 +653,7 @@ const relatedTools = [
       label: 'Bright indoor window',
       lux: '500–2,000 lux',
       duration: '60–90 min',
-      desc: 'Sit as close as possible to a south-facing window. Keep the blinds fully open and avoid tinting or heavy glass.',
+      desc: 'Sit as close as possible to a window that gets morning sun. Keep the blinds fully open and avoid tinting or heavy glass.',
       badge: 'Good option'
     },
     lightbox_10k: {
@@ -712,65 +734,29 @@ const relatedTools = [
 
   // ---- TIMELINE RENDERING ----
   function renderTimeline(wakeHour, lightStartHour, lightDurationMin, sunriseHour, sunsetHour, avoidHour, bedtimeHour) {
-    // Represent 24 hours as a bar
+    // Represent 24 hours as a bar. Each 5-min slot is classified by hours since
+    // waking, so late wake times and bedtimes after midnight still work.
     var container = document.getElementById('timeline-bar');
     var labelsEl = document.getElementById('timeline-labels');
-    var totalH = 24;
+    var COLORS = { 'sleep': '#1e1b2e', 'neutral': '#f0eef5', 'seek light': '#f59e0b', 'avoid': '#ff6b52' };
 
-    // Build segments:
-    // sleep (before wake), morning neutral, seek light, neutral day, avoid light, sleep
-    var segments = [];
-
-    // Sleep before wake (from implied prev bedtime)
-    // Bedtime is yesterday's, so offset by 24 if needed
-    var prevBed = bedtimeHour < wakeHour ? bedtimeHour : bedtimeHour - 24;
-    var sleepStart = ((prevBed % 24) + 24) % 24;
-    var sleepEnd = wakeHour;
-
-    // Build a list of time segments across 24-hour bar starting at 0
-    // We'll paint the bar by walking from 0 to 24:
-    // 0–sleepEnd (continuing sleep from yesterday)
-    // sleepEnd–lightStart (neutral morning)
-    // lightStart–lightEnd (seek light)
-    // lightEnd–avoidHour (neutral day)
-    // avoidHour–bed+24 adjusted (avoid light)
-    // bed–24 (sleep)
-
-    var lightEndHour = lightStartHour + lightDurationMin / 60;
-    var bed24 = ((bedtimeHour % 24) + 24) % 24;
-
-    function seg(startH, endH, color, label) {
-      if (endH <= startH) return;
-      var pct = (endH - startH) / totalH * 100;
-      segments.push({ startH, endH, color, label, pct });
+    function slot(h) {
+      var since = (((h - wakeHour) % 24) + 24) % 24;
+      if (since >= bedtimeHour - wakeHour) return 'sleep';
+      if (since >= avoidHour - wakeHour) return 'avoid';
+      var ls = lightStartHour - wakeHour;
+      return since >= ls && since < ls + lightDurationMin / 60 ? 'seek light' : 'neutral';
     }
-
-    // From midnight (0) to wake (sleep segment)
-    var wake0 = ((wakeHour % 24) + 24) % 24;
-    seg(0, wake0, '#1e1b2e', 'sleep');
-
-    // wake to lightStart (neutral, morning prep)
-    var ls0 = ((lightStartHour % 24) + 24) % 24;
-    if (ls0 > wake0) seg(wake0, ls0, '#f0eef5', 'neutral');
-
-    // lightStart to lightEnd (seek light)
-    var le0 = ((lightEndHour % 24) + 24) % 24;
-    if (le0 > ls0) seg(ls0, le0, '#f59e0b', 'seek light');
-    else if (le0 <= ls0) le0 = ls0; // clamp
-
-    // lightEnd to avoidHour (neutral day)
-    var av0 = ((avoidHour % 24) + 24) % 24;
-    if (av0 > le0) seg(le0, av0, '#f0eef5', 'neutral');
-
-    // avoidHour to bedtime (avoid light)
-    if (bed24 > av0) seg(av0, bed24, '#ff6b52', 'avoid');
-
-    // bedtime to 24 (sleep)
-    if (bed24 < 24) seg(bed24, 24, '#1e1b2e', 'sleep');
-
-    container.innerHTML = segments.map(function (s) {
-      return '<div title="' + s.label + ' (' + formatTime12(s.startH).time + '–' + formatTime12(s.endH).time + ')" style="flex:0 0 ' + s.pct + '%;background:' + s.color + ';height:100%;"></div>';
-    }).join('');
+    function clock(h) { var t = formatTime12(h); return t.time + ' ' + t.period; }
+    var html = '', from = 0, cur = slot(0);
+    for (var i = 1; i <= 288; i++) {
+      var next = i < 288 ? slot(i / 12) : null;
+      if (next !== cur) {
+        html += '<div title="' + cur + ' (' + clock(from / 12) + '–' + clock(i / 12) + ')" style="flex:0 0 ' + ((i - from) / 2.88) + '%;background:' + COLORS[cur] + ';height:100%;"></div>';
+        from = i; cur = next;
+      }
+    }
+    container.innerHTML = html;
 
     // Hour labels: 12A, 6A, 12P, 6P, 12A
     labelsEl.innerHTML = ['12A', '6A', '12P', '6P', '12A'].map(function (l) {
@@ -938,7 +924,7 @@ const relatedTools = [
         {
           icon: 'M3 15a4 4 0 0 0 4 4h9a5 5 0 0 0 1.8-9.7 6 6 0 0 0-11.8-1 4 4 0 0 0-3 6.7',
           color: '#7c6aff',
-          text: 'As days get shorter, some people notice mood or energy changes beginning in fall — this is the earliest sign of seasonal sensitivity. Starting morning light therapy in October rather than waiting for winter produces better outcomes.'
+          text: 'As days get shorter, some people notice mood or energy changes beginning in fall — this is the earliest sign of seasonal sensitivity. Starting morning light therapy early in fall rather than waiting for winter produces better outcomes.'
         }
       ]
     };
@@ -958,7 +944,7 @@ const relatedTools = [
       tips.push({
         icon: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2',
         color: '#ff6b52',
-        text: 'At your latitude in winter, the sun rises after 9 AM and sets before 3 PM — providing very little usable morning light. A 10,000-lux light box is not optional at this latitude in winter: it is essential for circadian health.'
+        text: 'At your latitude in winter, the sun rises around 9 AM or later and sets by about 3–4 PM — providing very little usable morning light. A 10,000-lux light box is not optional at this latitude in winter: it is essential for circadian health.'
       });
     }
 
@@ -974,6 +960,10 @@ const relatedTools = [
     var outdoorAccess = document.getElementById('outdoor-access').value;
     var lightBox = document.getElementById('light-box').value;
 
+    // The sunrise estimate is in standard time; add an hour when clocks are ahead
+    var dst = parseInt(document.getElementById('dst').value, 10);
+    document.getElementById('dst-field').style.display = latSelect === 'manual' ? 'none' : '';
+
     // Manual sunrise
     var sunriseHour;
     if (latSelect === 'manual') {
@@ -984,16 +974,18 @@ const relatedTools = [
     } else {
       document.getElementById('manual-sunrise-field').style.display = 'none';
       var lat = parseFloat(latSelect);
-      var doy = getDayOfYear(season);
-      sunriseHour = getSunriseHour(lat, doy);
+      var doy = getDayOfYear(season, lat);
+      sunriseHour = getSunriseHour(lat, doy) + dst;
     }
 
     var lat = latSelect === 'manual' ? 40 : parseFloat(latSelect);
-    var sunsetHour = getSunsetHour(lat, getDayOfYear(season));
+    var sunsetHour = latSelect === 'manual'
+      ? 24 - sunriseHour // rough: same gap either side of noon
+      : getSunsetHour(lat, getDayOfYear(season, lat)) + dst;
 
     // Clamp sunrise to reasonable range
-    sunriseHour = Math.max(3, Math.min(10, sunriseHour));
-    sunsetHour = Math.max(14, Math.min(21, sunsetHour));
+    sunriseHour = Math.max(2, Math.min(11, sunriseHour));
+    sunsetHour = Math.max(13, Math.min(23.9, sunsetHour));
 
     // Recommended light start: wake + 30 min (allow alerting period)
     var lightStartHour = wakeHour + 0.5;
@@ -1097,19 +1089,29 @@ const relatedTools = [
   }
 
   // Wire up inputs
-  ['wake-time','chronotype','latitude','season','outdoor-access','light-box','manual-sunrise'].forEach(function (id) {
+  ['wake-time','chronotype','latitude','season','dst','outdoor-access','light-box','manual-sunrise'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('change', calculate);
     if (el) el.addEventListener('input', calculate);
   });
 
-  // Set season from current month
-  var month = new Date().getMonth(); // 0-11
+  // Set season and daylight saving from today's date, and redo the season if the
+  // hemisphere changes. Registered before the first render, after the listeners above.
+  var latEl = document.getElementById('latitude');
   var seasonEl = document.getElementById('season');
-  if (month >= 2 && month <= 4) seasonEl.value = 'spring';
-  else if (month >= 5 && month <= 7) seasonEl.value = 'summer';
-  else if (month >= 8 && month <= 10) seasonEl.value = 'fall';
-  else seasonEl.value = 'winter';
+  var wasSouth = false;
+  latEl.addEventListener('change', function () {
+    var south = parseFloat(latEl.value) < 0;
+    if (south === wasSouth) return;
+    wasSouth = south;
+    labelSeasons(south);
+    seasonEl.value = currentSeason(south);
+    calculate();
+  });
+  seasonEl.value = currentSeason(false);
+  var yr = new Date().getFullYear();
+  var offs = [new Date(yr, 0, 1).getTimezoneOffset(), new Date(yr, 6, 1).getTimezoneOffset()];
+  document.getElementById('dst').value = new Date().getTimezoneOffset() < Math.max(offs[0], offs[1]) ? '1' : '0';
 
   // Initial render
   calculate();

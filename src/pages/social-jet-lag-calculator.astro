@@ -17,8 +17,8 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'What are the health effects of social jet lag?',
-    answer: `<p>The health consequences of social jet lag extend well beyond tiredness. <strong>Wittmann et al. (2006)</strong> demonstrated that each hour of social jet lag was associated with roughly a 33% increased likelihood of being overweight or obese, a relationship that held independent of sleep duration. The mechanism involves disruption of metabolic hormones: misaligned circadian timing impairs leptin and ghrelin regulation, promotes cortisol dysregulation, and reduces insulin sensitivity — all of which contribute to fat accumulation and metabolic syndrome over time.</p>
-<p>Beyond metabolic effects, <strong>Parsons et al. (2015)</strong> showed that higher social jet lag was independently associated with increased depression and anxiety scores, poorer mood, and greater daytime sleepiness even after controlling for sleep duration and sleep quality. Cardiovascular risk markers including blood pressure and inflammatory cytokines also worsen with social jet lag magnitude. The biological pathway is similar to shift-work disorder: the master circadian clock in the suprachiasmatic nucleus becomes desynchronized from peripheral clocks in the liver, pancreas, and heart, impeding coordinated metabolic timing. Chronic exposure at two or more hours of social jet lag is associated with measurably elevated disease risk across multiple organ systems.</p>`,
+    answer: `<p>The health consequences of social jet lag extend well beyond tiredness. <strong>Roenneberg et al. (2012)</strong> found that each hour of social jet lag was linked to about 33% higher odds of being overweight, whatever people's sleep duration. This shows a link, not proof of cause. One likely explanation is disrupted metabolic hormones: misaligned circadian timing impairs leptin and ghrelin regulation, promotes cortisol dysregulation, and reduces insulin sensitivity — all of which contribute to fat accumulation and metabolic syndrome over time.</p>
+<p><strong>Parsons et al. (2015)</strong> studied 815 adults in New Zealand and linked more social jet lag to higher BMI, obesity, and metabolic disorder. An earlier study by <strong>Wittmann et al. (2006)</strong> linked it to lower mood, poorer sleep, and more smoking and drinking. The biological pathway is similar to shift-work disorder: the master circadian clock in the suprachiasmatic nucleus becomes desynchronized from peripheral clocks in the liver, pancreas, and heart, impeding coordinated metabolic timing. Chronic exposure at two or more hours of social jet lag is associated with measurably elevated disease risk across multiple organ systems.</p>`,
   },
   {
     question: 'How can I reduce social jet lag?',
@@ -221,18 +221,18 @@ const relatedTools = [
         </div>
       </div>
       <p>
-        The metabolic consequences of social jet lag were established by <strong>Wittmann et al. (2006)</strong> in a study of 500 participants that found each hour of social jet lag correlated with a 33% increased odds of being overweight, independent of sleep duration. The mechanisms operate through disruption of circadian-regulated hormones: ghrelin (appetite stimulant), leptin (satiety signal), cortisol (metabolic regulation), and insulin sensitivity all follow circadian patterns that are disrupted by weekly phase-shifting. <strong>Parsons et al. (2015)</strong> extended these findings to mental health outcomes, demonstrating associations with depression, anxiety, and reduced life satisfaction in a large UK cohort.
+        The link with body weight was reported by <strong>Roenneberg et al. (2012)</strong>, who found that each hour of social jet lag was associated with about 33% higher odds of being overweight, beyond the effect of sleep duration. A likely explanation is disruption of hormones that follow a daily rhythm, including ghrelin, leptin, cortisol, and insulin. <strong>Parsons et al. (2015)</strong> measured health directly in 815 adults from the Dunedin study in New Zealand, and linked social jet lag to obesity and metabolic disorder. <strong>Wittmann et al. (2006)</strong>, in about 500 people, linked it to lower wellbeing and more smoking and drinking.
       </p>
-      <table class="science-table">
+      <div class="table-scroll"><table class="science-table">
         <thead>
           <tr><th>SJL Score</th><th>Severity</th><th>Population prevalence</th><th>Primary risks</th></tr>
         </thead>
         <tbody>
-          <tr><td>&lt; 1 hour</td><td class="mono">Low</td><td class="mono">~33%</td><td>Minimal — well-aligned schedule</td></tr>
-          <tr><td>1–2 hours</td><td class="mono">Moderate</td><td class="mono">~40%</td><td>Elevated fatigue, mild metabolic effects</td></tr>
-          <tr><td>&gt; 2 hours</td><td class="mono">Severe</td><td class="mono">~27%</td><td>Higher BMI, depression risk, metabolic syndrome</td></tr>
+          <tr><td>&lt; 1 hour</td><td class="mono">Low</td><td class="mono">~31%</td><td>Minimal — well-aligned schedule</td></tr>
+          <tr><td>1–2 hours</td><td class="mono">Moderate</td><td class="mono">~36%</td><td>Elevated fatigue, mild metabolic effects</td></tr>
+          <tr><td>&gt; 2 hours</td><td class="mono">Severe</td><td class="mono">~33%</td><td>Higher BMI and metabolic risk, lower mood</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="citation">
         Roenneberg, T., Allebrandt, K.V., Merrow, M., &amp; Vetter, C. (2012). Social jetlag and obesity. <em>Current Biology, 22(10), 939–943.</em>
       </div>
@@ -254,6 +254,7 @@ const relatedTools = [
 </BaseLayout>
 
 <style is:global>
+  .table-scroll { overflow-x: auto; }
   /* ===== CSS VARS ===== */
   :root {
     --bg: #faf9f7;
@@ -691,15 +692,15 @@ const relatedTools = [
     var items = [];
     if (sjlHours < 1) {
       items.push({ cls: 'hi-ok', icon: 'check', text: '<strong>Well-aligned schedule.</strong> Your biological clock and social schedule are closely matched. Circadian disruption risk is low.' });
-      items.push({ cls: 'hi-ok', icon: 'check', text: '<strong>Metabolic health.</strong> At under 1 hour of social jet lag, BMI and metabolic syndrome risk are not meaningfully elevated (Wittmann et al. 2006).' });
-      items.push({ cls: 'hi-ok', icon: 'check', text: '<strong>Mental health.</strong> Low social jet lag is associated with better mood, lower depression scores, and improved daytime alertness (Parsons et al. 2015).' });
+      items.push({ cls: 'hi-ok', icon: 'check', text: '<strong>Metabolic health.</strong> At under 1 hour of social jet lag, any added weight or metabolic risk is likely to be small.' });
+      items.push({ cls: 'hi-ok', icon: 'check', text: '<strong>Mental health.</strong> Less social jet lag has been linked to better mood and sleep quality (Wittmann et al. 2006).' });
     } else if (sjlHours <= 2) {
       items.push({ cls: 'hi-warn', icon: 'alert', text: '<strong>Elevated fatigue risk.</strong> 1–2 hours of social jet lag is linked to increased daytime sleepiness, reduced reaction time, and impaired cognitive performance, especially Monday–Tuesday.' });
-      items.push({ cls: 'hi-warn', icon: 'alert', text: '<strong>Metabolic effects.</strong> Each hour of social jet lag is associated with ~33% increased odds of being overweight, independent of sleep duration (Wittmann et al. 2006).' });
-      items.push({ cls: 'hi-warn', icon: 'alert', text: '<strong>Mood impact.</strong> Moderate social jet lag correlates with elevated anxiety and lower life satisfaction scores. The weekly circadian reset impairs emotional regulation (Parsons et al. 2015).' });
+      items.push({ cls: 'hi-warn', icon: 'alert', text: '<strong>Metabolic effects.</strong> Each hour of social jet lag is associated with ~33% higher odds of being overweight, independent of sleep duration (Roenneberg et al. 2012).' });
+      items.push({ cls: 'hi-warn', icon: 'alert', text: '<strong>Mood impact.</strong> More social jet lag has been linked to lower mood and wellbeing (Wittmann et al. 2006).' });
     } else {
-      items.push({ cls: 'hi-alert', icon: 'alert', text: '<strong>High metabolic risk.</strong> Over 2 hours of social jet lag is linked to significantly higher BMI, increased insulin resistance, and elevated triglycerides — effects comparable to mild shift-work disorder (Roenneberg et al. 2012).' });
-      items.push({ cls: 'hi-alert', icon: 'alert', text: '<strong>Cardiovascular &amp; depression risk.</strong> Severe social jet lag is associated with elevated inflammatory markers, higher blood pressure, and substantially increased risk of clinical depression (Parsons et al. 2015).' });
+      items.push({ cls: 'hi-alert', icon: 'alert', text: '<strong>High metabolic risk.</strong> More social jet lag is linked to higher BMI (Roenneberg et al. 2012) and to obesity and metabolic disorder (Parsons et al. 2015).' });
+      items.push({ cls: 'hi-alert', icon: 'alert', text: '<strong>Mood and habits.</strong> People with more social jet lag report lower mood and are more likely to smoke and drink (Wittmann et al. 2006).' });
       items.push({ cls: 'hi-alert', icon: 'alert', text: '<strong>Chronic circadian misalignment.</strong> At this level, the weekly phase shift is equivalent to repeatedly flying across 2+ time zones. The body never fully re-entrains before the next weekend reversal.' });
     }
     return items;

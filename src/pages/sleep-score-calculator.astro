@@ -44,7 +44,7 @@ const faqs: FAQItem[] = [
 
 const relatedTools = [
   { slug: 'sleep-efficiency-calculator', name: 'Sleep efficiency', description: 'The metric sleep clinics actually use' },
-  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '20-item checklist across 5 categories' },
+  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '18-item checklist across 5 categories' },
   { slug: 'insomnia-severity-calculator', name: 'Insomnia severity (ISI)', description: 'Validated severity score with CBT-I guidance' }
 ];
 ---
@@ -877,7 +877,8 @@ const relatedTools = [
   // C4: Efficiency — from effComp
   function scoreC4() { return state.effComp < 0 ? 0 : state.effComp; }
 
-  // C5: Disturbances — sum of 6 items mapped to 0-3
+  // C5: Disturbances — sum of 6 items (max 18) mapped to 0-3.
+  // The PSQI uses 9 items (max 27) with cutoffs 9 and 18; these are scaled to match.
   function scoreC5() {
     var keys = ['d1','d2','d3','d4','d5','d6'];
     var sum = 0;
@@ -886,8 +887,8 @@ const relatedTools = [
       sum += v < 0 ? 0 : v;
     }
     if (sum === 0) return 0;
-    if (sum <= 9) return 1;
-    if (sum <= 18) return 2;
+    if (sum <= 6) return 1;
+    if (sum <= 12) return 2;
     return 3;
   }
 
@@ -1201,7 +1202,8 @@ const relatedTools = [
         }
         optBtn.classList.add('selected');
         state[comp] = val;
-        render();
+        // Efficiency is worked out from hours slept, so refresh it too
+        if (comp === 'duration') calcEfficiency(); else render();
       }
     }
 

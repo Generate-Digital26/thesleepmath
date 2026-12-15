@@ -12,13 +12,13 @@ import RelatedTools from '@/components/RelatedTools.astro';
 const faqs: FAQItem[] = [
   {
     question: 'How long should I nap for the best results?',
-    answer: `<p>The best nap length depends on your goal. <strong>10–20 minutes (power nap)</strong> is ideal for a quick energy boost — you stay in light sleep (stages 1–2), so you wake up refreshed with no grogginess. <strong>60 minutes</strong> reaches slow-wave (deep) sleep for stronger memory consolidation, but expect 10–15 minutes of grogginess (sleep inertia) on waking. <strong>90 minutes</strong> completes a full sleep cycle and is the gold standard for restoration — you naturally surface from light sleep at the end, so grogginess is minimal.</p>
+    answer: `<p>The best nap length depends on your goal. <strong>10–20 minutes (power nap)</strong> is ideal for a quick energy boost — you stay in light sleep (stages 1–2), so you wake up refreshed with no grogginess. <strong>60 minutes</strong> reaches slow-wave (deep) sleep, which helps memory, but you are likely to wake from deep sleep and feel groggy, so the calculator doesn't recommend it. <strong>90 minutes</strong> completes a full sleep cycle and is the gold standard for restoration — you naturally surface from light sleep at the end, so grogginess is minimal.</p>
 <p>Avoid waking mid-cycle at 45–75 minutes; that is where sleep inertia is worst. If you only have time for a short nap, set your alarm for 20 minutes — the benefits arrive fast and you wake up sharp.</p>`,
   },
   {
     question: 'What is a power nap and how long should it be?',
     answer: `<p>A power nap is a <strong>10–20 minute nap</strong> deliberately timed to end before you enter deep (slow-wave) sleep. Sleep stages progress roughly as follows: stage 1 (light dozing, ~5 min) → stage 2 (light sleep, ~15–20 min) → stage 3 (slow-wave deep sleep, ~20–30 min in). Waking during stage 2 leaves you alert because adenosine clearance has already begun but sleep inertia — the grogginess of waking from deep sleep — has not yet set in.</p>
-<p>Research by Mednick et al. (2003) found that even a 20-minute nap improved performance on perceptual tasks comparably to a full night of sleep in sleep-deprived subjects. For the sharpest power nap, try the "nappuccino" trick: drink coffee immediately before lying down. Caffeine takes about 20 minutes to kick in, so you wake naturally as it activates — no alarm jolt required.</p>`,
+<p>Brooks and Lack (2006) compared naps of 5, 10, 20, and 30 minutes after a short night and found the 10-minute nap the most effective overall. Longer naps do a different job: Mednick et al. (2003) found that 60–90 minute naps containing both deep and REM sleep improved a visual learning task as much as a full night did. For the sharpest power nap, try the "nappuccino" trick: drink coffee immediately before lying down. Caffeine takes about 20 minutes to kick in, so you wake naturally as it activates — no alarm jolt required.</p>`,
   },
   {
     question: 'When is the best time to nap?',
@@ -38,7 +38,7 @@ const faqs: FAQItem[] = [
   {
     question: 'How does this nap calculator work?',
     answer: `<p>This calculator uses the two-process model of sleep regulation, specifically the circadian component described by <strong>Dijk and Czeisler (1994)</strong>. That research identified a "paradoxical" circadian rhythm of sleep propensity: while the homeostatic pressure (process S, driven by adenosine) rises continuously from wake, the circadian alerting signal (process C) dips mid-afternoon regardless of sleep pressure, creating a natural window of increased sleepiness.</p>
-<p>The calculator estimates your optimal nap window as <strong>6–8 hours after wake time</strong> (the post-lunch dip peak), adjusts the recommended nap duration based on your tiredness level and sleep goal, and checks whether the proposed nap time falls within the <strong>forbidden zone</strong> (2–3 hours before bedtime). It then classifies the result as "Nap now," "Wait until [time]," or "Skip the nap" and recommends a nap type — power nap (10–20 min), restorative nap (60 min), or full cycle (90 min) — based on the combination of your goal and how many hours you have been awake.</p>`,
+<p>The calculator places your nap window <strong>6–8 hours after you wake</strong>. After that it still allows a nap while you have at least 7 hours left before bed, and says skip it once you are closer than that or it is already night. It recommends either a 20-minute power nap or, if you are very tired or choose a full cycle and have at least 8 hours before bed, a 90-minute nap. It avoids 45–75 minute naps because that is when waking feels worst.</p>`,
   },
 ];
 
@@ -309,7 +309,7 @@ const relatedTools = [
       <p>
         The <strong>circadian forbidden zone</strong> is the 2–3 hours before your target bedtime. During this period, the circadian alerting signal surges to its daily maximum to keep you awake until your scheduled sleep time — making napping difficult and, if achieved, directly reducing overnight sleep quality by spending adenosine you need for the night.
       </p>
-      <table class="nap-table">
+      <div class="table-scroll"><table class="nap-table">
         <thead>
           <tr><th>Nap type</th><th>Duration</th><th>Sleep stages</th><th>Best for</th></tr>
         </thead>
@@ -318,9 +318,15 @@ const relatedTools = [
           <tr><td>Restorative nap</td><td>60 min</td><td class="stages">Stages 1–2–3</td><td>Memory, physical recovery</td></tr>
           <tr><td>Full cycle</td><td>90 min</td><td class="stages">Stages 1–2–3–REM</td><td>Maximum restoration, wakes in light sleep</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="citation">
         Dijk, D. &amp; Czeisler, C. (1994). Paradoxical timing of the circadian rhythm of sleep propensity serves to consolidate sleep and wakefulness in humans. <em>Neuroscience Letters, 166(1), 63–68.</em>
+      </div>
+      <div class="citation">
+        Brooks, A. &amp; Lack, L. (2006). A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative? <em>Sleep, 29(6), 831–840.</em>
+      </div>
+      <div class="citation">
+        Mednick, S., Nakayama, K. &amp; Stickgold, R. (2003). Sleep-dependent learning: a nap is as good as a night. <em>Nature Neuroscience, 6(7), 697–698.</em>
       </div>
     </div>
   </div>
@@ -334,6 +340,7 @@ const relatedTools = [
 </BaseLayout>
 
 <style is:global>
+  .table-scroll { overflow-x: auto; }
   /* ===== BREADCRUMB ===== */
   .breadcrumb {
     max-width: 920px; margin: 0 auto; padding: 1.25rem 2rem 0;
@@ -648,31 +655,19 @@ const relatedTools = [
   function mod24(h) { return ((h % 24) + 24) % 24; }
 
   function fmt12(h) {
-    h = mod24(h);
+    h = mod24(Math.round(h * 60) / 60);
     var period = h >= 12 ? 'PM' : 'AM';
     var hh = Math.floor(h) % 12; if (hh === 0) hh = 12;
-    var mm = Math.round((h - Math.floor(h)) * 60);
+    var mm = Math.floor((h - Math.floor(h)) * 60 + 0.0001);
     return hh + ':' + (mm < 10 ? '0' : '') + mm + ' ' + period;
   }
 
-  function napDuration(goal, tiredLevel, hoursAwake, hoursToBed) {
-    /* returns minutes */
-    if (goal === 'power') return 20;
-    if (goal === 'full') {
-      /* if less than 2.5h until bed, can't do 90min */
-      if (hoursToBed < 2.5) return 60;
-      return 90;
-    }
-    /* best: decide based on tiredness + hours awake */
-    if (tiredLevel >= 4 || hoursAwake >= 9) {
-      if (hoursToBed >= 2.5) return 90;
-      return 60;
-    }
-    if (tiredLevel >= 3 || hoursAwake >= 6) {
-      if (hoursToBed >= 2.0) return 60;
-      return 20;
-    }
-    return 20;
+  /* Returns minutes. Only ever 20 or 90: waking at 45-75 min is when grogginess is worst.
+   * hoursToBed is counted from the nap's start; a 90-min nap needs 8h clear before bed. */
+  function napDuration(goal, tiredLevel, hoursToBed) {
+    if (goal === 'power' || hoursToBed < 8) return 20;
+    if (goal === 'full') return 90;
+    return tiredLevel >= 4 ? 90 : 20;
   }
 
   function getRecommendedType(minutes) {
@@ -703,34 +698,39 @@ const relatedTools = [
 
     /* Optimal dip window: 6–8h after wake */
     var dipStart = mod24(wake + 6);
-    var dipEnd   = mod24(wake + 8);
 
-    /* Forbidden zone: 2–3h before bed */
+    /* Forbidden zone: last 3h before bed */
     var forbiddenStart = mod24(bed - 3);
-    var forbiddenEnd   = bed;
-
-    /* Determine nap duration */
-    var napMins  = napDuration(goal, tiredLevel, hoursAwake, hoursToBed);
-    var napHours = napMins / 60;
 
     /* State logic */
     var state, verdict, napStart, alarmTime, subText;
 
-    /* Is now in forbidden zone? */
-    var nowForbidden = isInWindow(now, forbiddenStart, bed);
-    /* Is now before the dip starts? */
-    var beforeDip = hoursAwake < 6;
-    /* Is now past dip but not forbidden? */
-    var inDip = isInWindow(now, dipStart, dipEnd) || (hoursAwake >= 6 && hoursAwake <= 10 && !nowForbidden);
+    var isNight      = isInWindow(now, bed, wake);
+    var nowForbidden = !isNight && hoursToBed <= 3;
+    var beforeDip    = !isNight && hoursAwake < 6;
+    var inDip        = !isNight && hoursAwake >= 6 && hoursAwake <= 8;
+    /* After the dip, a nap still needs 7h clear before bed */
+    var tooLate      = !isNight && !inDip && !beforeDip && hoursToBed < 7;
+    var skip         = isNight || nowForbidden || tooLate;
 
-    if (nowForbidden || hoursToBed < 2) {
-      /* Too late — skip */
+    /* Determine nap duration, measured from when the nap would start */
+    var napMins  = napDuration(goal, tiredLevel, beforeDip ? totalSleepWindow - 6 : hoursToBed);
+    var napHours = napMins / 60;
+
+    if (skip) {
       state = 'state-skip';
-      verdict = 'Skip the nap';
       napStart = now;
       alarmTime = now;
-      var hoursUntilForbidden = forbiddenStart - now; if (hoursUntilForbidden < 0) hoursUntilForbidden += 24;
-      subText = 'You\'re in the circadian forbidden zone — napping now will delay tonight\'s sleep by 30–60 min. Next safe window: ' + fmt12(mod24(bed + 8)) + ' tomorrow.';
+      if (isNight) {
+        verdict = 'Go to bed instead';
+        subText = 'It\'s past your bedtime, so this is time for your main sleep, not a nap. Next nap window: ' + fmt12(dipStart) + ' tomorrow.';
+      } else {
+        verdict = 'Skip the nap';
+        subText = (nowForbidden
+          ? 'You\'re within 3 hours of bedtime, when a nap is most likely to delay tonight\'s sleep.'
+          : 'It\'s late in the day for a nap, and sleeping now could make it harder to fall asleep tonight.') +
+          ' Next nap window: ' + fmt12(dipStart) + ' tomorrow. If you have to drive and feel sleepy, a 15–20 min nap first is still the safer choice.';
+      }
     } else if (beforeDip) {
       /* Too early — wait */
       state = 'state-wait';
@@ -745,6 +745,7 @@ const relatedTools = [
       napStart = now;
       alarmTime = mod24(now + napHours);
       subText = napBenefitText(napMins);
+      if (goal === 'full' && napMins === 20) subText += '. A full cycle now would end too close to bedtime.';
     }
 
     /* Update hero */
@@ -781,15 +782,15 @@ const relatedTools = [
     document.getElementById('card-cycle').className       = 'nap-card' + (recommended === 'cycle' ? ' recommended' : '');
 
     /* Sleep pressure */
-    updatePressure(hoursAwake, hoursToBed, state);
+    updatePressure(hoursAwake, state, isNight);
 
     /* Circadian timeline */
-    updateTimeline(wake, now, dipStart, dipEnd, forbiddenStart, bed);
+    updateTimeline(wake, now, forbiddenStart, bed);
 
     /* Stats */
     hoursAwakeStat.textContent = hoursAwake.toFixed(1) + 'h';
     hoursToBedStat.textContent = hoursToBed.toFixed(1) + 'h';
-    dipStatusStat.textContent  = nowForbidden ? 'Forbidden' : (inDip ? 'Active' : (beforeDip ? 'Not yet' : 'Passed'));
+    dipStatusStat.textContent  = isNight ? 'Night' : (nowForbidden ? 'Forbidden' : (inDip ? 'Active' : (beforeDip ? 'Not yet' : 'Passed')));
     dipStatusStat.style.color  = nowForbidden ? '#dc2626' : (inDip ? '#10b981' : 'var(--text)');
   }
 
@@ -800,8 +801,7 @@ const relatedTools = [
     return t >= start || t < end;
   }
 
-  function updatePressure(hoursAwake, hoursToBed, state) {
-    void hoursToBed;
+  function updatePressure(hoursAwake, state, isNight) {
     var pct, label, color, desc;
     if (hoursAwake < 6) {
       pct = 20; label = 'Low'; color = '#38b6ff';
@@ -814,11 +814,11 @@ const relatedTools = [
       desc = 'Sleep pressure is high. Napping is helpful but keep it short to avoid disrupting tonight\'s sleep.';
     } else {
       pct = 92; label = 'Very high'; color = '#ef4444';
-      desc = 'Very high sleep pressure — you\'re running on low adenosine reserves. A nap helps but you still need a full night\'s sleep tonight.';
+      desc = 'Very high sleep pressure — adenosine has been building up all day. A nap helps but you still need a full night\'s sleep tonight.';
     }
     if (state === 'state-skip') {
-      pct = 85; label = 'Too late'; color = '#dc2626';
-      desc = 'Napping now would spend adenosine reserves needed for tonight. Protect your bedtime instead.';
+      pct = 85; label = isNight ? 'Night' : 'Too late'; color = '#dc2626';
+      desc = isNight ? 'Your body is ready for its main sleep. Head to bed.' : 'Napping now would use up sleep pressure you need for tonight. Protect your bedtime instead.';
     }
     pressureFill.style.width = pct + '%';
     pressureFill.style.background = color;
@@ -827,51 +827,28 @@ const relatedTools = [
     pressureDesc.textContent = desc;
   }
 
-  function updateTimeline(wake, now, dipStart, dipEnd, forbiddenStart, bed) {
-    /* Build 24h timeline from midnight */
-    /* dipStart and dipEnd params consumed via dipS/dipE derived below */
-    void dipStart; void dipEnd;
-
-    /* segments in order: midnight sleep, active, dip, nap window, forbidden, bed */
-    /* Strategy: build sorted list of events */
-    var segments = [];
-
-    /* pre-wake sleep (midnight to wake) */
-    if (wake > 0) {
-      segments.push({ start: 0, end: wake, cls: 'seg-sleep' });
-    }
-
-    /* active period: wake to dip start */
+  function updateTimeline(wake, now, forbiddenStart, bed) {
     var dipS = mod24(wake + 6);
-    var dipE = mod24(wake + 8);
-    /* clamp dipE to not overlap forbidden */
-    var forbS = mod24(bed - 3);
+    var forbS = forbiddenStart;
+    var awakeH = mod24(bed - wake) || 24;
 
-    /* active: wake → dip start */
-    if (dipS > wake) {
-      segments.push({ start: wake, end: dipS, cls: 'seg-active' });
+    /* Classify each 5-min slot by hours since waking, so any bedtime works */
+    function slotClass(h) {
+      var since = mod24(h - wake);
+      if (since >= awakeH) return h < wake ? 'seg-sleep' : 'seg-bed';
+      if (awakeH - since <= 3) return 'seg-forbidden';
+      if (since < 6) return 'seg-active';
+      if (since < 8) return 'seg-dip';
+      return awakeH - since >= 7 ? 'seg-nap' : 'seg-active';
     }
-    /* dip: dipStart → dipEnd */
-    segments.push({ start: dipS, end: dipE, cls: 'seg-dip' });
-    /* nap optimal: dipEnd → forbidden start */
-    if (forbS > dipE) {
-      segments.push({ start: dipE, end: forbS, cls: 'seg-nap' });
-    }
-    /* forbidden: forbStart → bed */
-    segments.push({ start: forbS, end: bed, cls: 'seg-forbidden' });
-    /* night sleep after bed */
-    if (bed < 24) {
-      segments.push({ start: bed, end: 24, cls: 'seg-bed' });
-    }
-
-    /* render bar */
-    var barHtml = '';
-    segments.forEach(function(seg) {
-      var width = ((seg.end - seg.start) / 24 * 100).toFixed(2);
-      if (width > 0) {
-        barHtml += '<div class="timeline-seg ' + seg.cls + '" style="width:' + width + '%;" title="' + seg.cls.replace('seg-','') + '"></div>';
+    var barHtml = '', run = 0, cls = slotClass(0);
+    for (var i = 1; i <= 288; i++) {
+      var next = i < 288 ? slotClass(i / 12) : null;
+      if (next !== cls) {
+        barHtml += '<div class="timeline-seg ' + cls + '" style="width:' + ((i - run) / 2.88).toFixed(2) + '%;" title="' + cls.replace('seg-','') + '"></div>';
+        run = i; cls = next;
       }
-    });
+    }
 
     /* Add "now" marker */
     var nowPct = (mod24(now) / 24 * 100).toFixed(2);

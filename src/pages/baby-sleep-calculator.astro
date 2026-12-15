@@ -24,7 +24,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'How many naps should my baby take?',
-    answer: `<p>Nap count decreases predictably with age. <strong>Newborns (0–3 months)</strong> typically take 4–5 short naps per day, often 30–60 minutes each. <strong>4–6 months</strong>: consolidation to 3 naps. <strong>6–9 months</strong>: transition to 2 naps (usually around 6–8 months). <strong>12–18 months</strong>: transition to 1 nap (often between 14–18 months). <strong>3–5 years</strong>: nap drops entirely for most children.</p><p>Nap transitions are often disruptive for 2–4 weeks as the baby adjusts. During transitions, an earlier bedtime can help bridge the gap while the longer wake window is consolidated.</p>`,
+    answer: `<p>Nap count decreases predictably with age. <strong>Newborns (0–3 months)</strong> typically take 4–6 short naps per day, often 30–60 minutes each. <strong>4–6 months</strong>: consolidation to 3 naps. <strong>6–9 months</strong>: transition to 2 naps (usually around 6–8 months). <strong>12–18 months</strong>: transition to 1 nap (often between 14–18 months). <strong>3–5 years</strong>: nap drops entirely for most children.</p><p>Nap transitions are often disruptive for 2–4 weeks as the baby adjusts. During transitions, an earlier bedtime can help bridge the gap while the longer wake window is consolidated.</p>`,
   },
   {
     question: 'What is the ideal bedtime for a baby?',
@@ -240,20 +240,20 @@ const relatedTools = [
       <p>
         The <strong>circadian clock</strong> (suprachiasmatic nucleus, SCN) begins responding to light-dark cycles at approximately 3–4 months corrected age. Before this developmental milestone, newborn sleep is distributed across the 24-hour period with no strong preference for nighttime, which is entirely normal. Parents can begin gentle entrainment by exposing babies to bright light during morning wake windows and dimming lights in the evening.
       </p>
-      <table class="sleep-table">
+      <div class="table-scroll"><table class="sleep-table">
         <thead>
           <tr><th>Age</th><th>Total sleep</th><th>Nap count</th><th>Nap length</th><th>Wake windows</th></tr>
         </thead>
         <tbody>
-          <tr><td>0–3 months</td><td class="highlight">14–17h</td><td>4–5</td><td>30–60 min</td><td>45–90 min</td></tr>
+          <tr><td>0–3 months</td><td class="highlight">14–17h</td><td>4–6</td><td>30–60 min</td><td>45–90 min</td></tr>
           <tr><td>4–6 months</td><td class="highlight">12–16h</td><td>3</td><td>45–120 min</td><td>1.5–2.5h</td></tr>
           <tr><td>7–9 months</td><td class="highlight">12–15h</td><td>2</td><td>60–120 min</td><td>2.5–3.5h</td></tr>
           <tr><td>10–12 months</td><td class="highlight">11–14h</td><td>1–2</td><td>60–120 min</td><td>3–4h</td></tr>
-          <tr><td>1–2 years</td><td class="highlight">11–14h</td><td>1–2</td><td>60–120 min</td><td>3.5–5h</td></tr>
+          <tr><td>1–2 years</td><td class="highlight">11–14h</td><td>1–2</td><td>60–120 min</td><td>4–6h</td></tr>
           <tr><td>2–3 years</td><td class="highlight">11–14h</td><td>0–1</td><td>60–120 min</td><td>5–6h</td></tr>
           <tr><td>3–5 years</td><td class="highlight">10–13h</td><td>0–1</td><td>Occasional</td><td>5–6h+</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="citations">
         <div class="citation">
           Mindell, J.A., Sadeh, A., Wiegand, B., How, T.H., &amp; Goh, D.Y. (2010). Cross-cultural differences in infant and toddler sleep. <em>Sleep Medicine, 11(3), 274–280.</em>
@@ -274,6 +274,7 @@ const relatedTools = [
 </BaseLayout>
 
 <style>
+  .table-scroll { overflow-x: auto; }
   /* ===== GLOBAL CSS VARS (restate for isolation) ===== */
   :root {
     --bg: #faf9f7;
@@ -545,8 +546,8 @@ const relatedTools = [
       totalMin: 14, totalMax: 17,
       nightSleep: '8–9h',
       nightMin: 8, nightMax: 9,
-      napCount: '4–5',
-      napCountNum: 4,
+      napCount: '4–6',
+      plan: { naps: 6, napMin: 45, dayHours: 12.5, firstWindow: null }, /* default schedule, wake to bedtime */
       napLength: '30–60 min',
       napMin: 30, napMax: 60,
       wakeWindow: '45–90 min',
@@ -567,7 +568,7 @@ const relatedTools = [
       nightSleep: '9–11h',
       nightMin: 9, nightMax: 11,
       napCount: '3',
-      napCountNum: 3,
+      plan: { naps: 3, napMin: 80, dayHours: 12.25, firstWindow: null }, /* default schedule, wake to bedtime */
       napLength: '45–120 min',
       napMin: 45, napMax: 120,
       wakeWindow: '1.5–2.5h',
@@ -588,7 +589,7 @@ const relatedTools = [
       nightSleep: '10–12h',
       nightMin: 10, nightMax: 12,
       napCount: '2',
-      napCountNum: 2,
+      plan: { naps: 2, napMin: 90, dayHours: 12.5, firstWindow: null }, /* default schedule, wake to bedtime */
       napLength: '60–120 min',
       napMin: 60, napMax: 120,
       wakeWindow: '2.5–3.5h',
@@ -609,7 +610,7 @@ const relatedTools = [
       nightSleep: '10–12h',
       nightMin: 10, nightMax: 12,
       napCount: '1–2',
-      napCountNum: 2,
+      plan: { naps: 2, napMin: 75, dayHours: 12.75, firstWindow: null }, /* default schedule, wake to bedtime */
       napLength: '60–120 min',
       napMin: 60, napMax: 120,
       wakeWindow: '3–4h',
@@ -630,11 +631,11 @@ const relatedTools = [
       nightSleep: '10–12h',
       nightMin: 10, nightMax: 12,
       napCount: '1–2',
-      napCountNum: 1,
+      plan: { naps: 1, napMin: 90, dayHours: 12.5, firstWindow: 5 }, /* default schedule, wake to bedtime */
       napLength: '60–120 min',
       napMin: 60, napMax: 120,
-      wakeWindow: '3.5–5h',
-      wwMin: 3.5, wwMax: 5,
+      wakeWindow: '4–6h',
+      wwMin: 4, wwMax: 6,
       tips: [
         'Most toddlers transition to one nap between 14–18 months.',
         'The one nap typically occurs midday (11:30 AM – 1:00 PM) and lasts 1–2 hours.',
@@ -651,7 +652,7 @@ const relatedTools = [
       nightSleep: '10–12h',
       nightMin: 10, nightMax: 12,
       napCount: '0–1',
-      napCountNum: 1,
+      plan: { naps: 1, napMin: 75, dayHours: 12.75, firstWindow: 5.5 }, /* default schedule, wake to bedtime */
       napLength: '60–120 min',
       napMin: 60, napMax: 120,
       wakeWindow: '5–6h',
@@ -672,7 +673,7 @@ const relatedTools = [
       nightSleep: '10–12h',
       nightMin: 10, nightMax: 12,
       napCount: '0–1',
-      napCountNum: 0,
+      plan: { naps: 0, napMin: 0, dayHours: 12.75, firstWindow: null }, /* default schedule, wake to bedtime */
       napLength: 'Occasional',
       napMin: 0, napMax: 60,
       wakeWindow: '5–6h+',
@@ -732,82 +733,29 @@ const relatedTools = [
   /* =============================================
      BUILD SCHEDULE
      ============================================= */
+  /* Spreads the naps evenly between waking and an age-appropriate bedtime */
   function buildSchedule(age, wake, style) {
-    var d = AGE_DATA[age];
-    var events = [];
-    var offset = style === 'later' ? 0.25 : 0; /* 15 min shift */
+    var p = AGE_DATA[age].plan;
+    var later = style === 'later';
+    var dayHours = p.dayHours + (later ? 0.5 : 0);
+    var napH = p.napMin / 60;
+    var bedtime = wake + dayHours;
+    var gap = (dayHours - p.naps * napH) / (p.naps + 1);
+    var first = p.firstWindow ? p.firstWindow + (later ? 0.25 : 0) : gap;
+    function r5(h) { return Math.round(h * 12) / 12; }
 
-    /* Nighttime sleep: wake up, then trace backwards to find bedtime previous night */
-    var ww  = style === 'later'
-              ? (d.wwMin + d.wwMax) / 2 + 0.25
-              : (d.wwMin + d.wwMax) / 2;
-    var napDur = d.napMin > 0 ? Math.round((d.napMin + d.napMax) / 2) : 0;
-    var napDurH = napDur / 60;
-    var nightDur = (d.nightMin + d.nightMax) / 2;
-
-    /* Previous night bedtime (before wake) */
-    var prevBed = wake - nightDur;
-
-    /* Morning wake */
-    events.push({ time: wake, label: 'Wake up', type: 'wake', badge: 'wake-badge', badgeText: 'Morning' });
-
-    var naps = d.napCountNum;
+    var events = [{ time: wake, label: 'Wake up', type: 'wake', badge: 'wake-badge', badgeText: 'Morning' }];
     var cursor = wake;
-
-    if (naps === 0) {
-      /* No naps — just bedtime */
-      cursor = wake + ww * 2;
-      var bed0 = cursor;
-      events.push({ time: bed0, label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: 'Night sleep' });
-    } else if (naps >= 4) {
-      /* 0-3mo: 4 naps */
-      for (var i = 0; i < 4; i++) {
-        var napStart = cursor + ww + offset;
-        events.push({ time: napStart, label: 'Nap ' + (i + 1) + ' starts', type: 'nap', badge: 'nap', badgeText: napDur + ' min' });
-        cursor = napStart + napDurH;
-        events.push({ time: cursor, label: 'Nap ' + (i + 1) + ' ends', type: 'wake', badge: null });
-      }
-      var bedtime4 = cursor + ww;
-      events.push({ time: bedtime4, label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: 'Night sleep' });
-    } else if (naps === 3) {
-      /* 4-6mo: 3 naps */
-      var n3times = [];
-      var c3 = wake;
-      for (var j = 0; j < 3; j++) {
-        var ns3 = c3 + ww + offset;
-        n3times.push(ns3);
-        events.push({ time: ns3, label: 'Nap ' + (j + 1) + ' starts', type: 'nap', badge: 'nap', badgeText: napDur + ' min' });
-        c3 = ns3 + napDurH;
-        events.push({ time: c3, label: 'Nap ' + (j + 1) + ' ends', type: 'wake', badge: null });
-      }
-      var bed3 = c3 + ww;
-      events.push({ time: bed3, label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: 'Night sleep' });
-    } else if (naps === 2) {
-      /* 7-12mo: 2 naps */
-      var nap1Start = cursor + ww + offset;
-      events.push({ time: nap1Start, label: 'Nap 1 starts', type: 'nap', badge: 'nap', badgeText: napDur + ' min' });
-      var nap1End = nap1Start + napDurH;
-      events.push({ time: nap1End, label: 'Nap 1 ends', type: 'wake', badge: null });
-
-      var nap2Start = nap1End + ww + offset;
-      events.push({ time: nap2Start, label: 'Nap 2 starts', type: 'nap', badge: 'nap', badgeText: napDur + ' min' });
-      var nap2End = nap2Start + napDurH;
-      events.push({ time: nap2End, label: 'Nap 2 ends', type: 'wake', badge: null });
-
-      var bed2 = nap2End + ww;
-      events.push({ time: bed2, label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: 'Night sleep' });
-    } else {
-      /* 1 nap */
-      var nap1s = cursor + ww + offset;
-      events.push({ time: nap1s, label: 'Nap starts', type: 'nap', badge: 'nap', badgeText: napDur + ' min' });
-      var nap1e = nap1s + napDurH;
-      events.push({ time: nap1e, label: 'Nap ends', type: 'wake', badge: null });
-
-      var bed1 = nap1e + ww * 1.5;
-      events.push({ time: bed1, label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: 'Night sleep' });
+    for (var i = 0; i < p.naps; i++) {
+      var start = r5(cursor + (i === 0 ? first : gap));
+      cursor = start + napH;
+      var name = p.naps === 1 ? 'Nap' : 'Nap ' + (i + 1);
+      events.push({ time: start, label: name + ' starts', type: 'nap', badge: 'nap', badgeText: p.napMin + ' min' });
+      events.push({ time: cursor, label: name + ' ends', type: 'wake', badge: null });
     }
+    events.push({ time: r5(bedtime), label: 'Bedtime', type: 'bed', badge: 'sleep', badgeText: age === '0-3mo' ? 'Night sleep, with feeds' : 'Night sleep' });
 
-    return { events: events, prevBed: prevBed, nightDur: nightDur };
+    return { events: events, nightDur: 24 - dayHours };
   }
 
   /* =============================================
@@ -816,9 +764,7 @@ const relatedTools = [
   function renderTimeline(age, wake, schedule) {
     var d = AGE_DATA[age];
     var events = schedule.events;
-    var nightDur = schedule.nightDur;
 
-    /* Build 24h segments: night sleep, naps, wake */
     /* First find bedtime from events */
     var bedtime = null;
     for (var i = events.length - 1; i >= 0; i--) {
@@ -840,42 +786,22 @@ const relatedTools = [
       }
     }
 
-    /* Build segments over 0–24 */
+    /* Build segments over 0–24 by classifying each 5-min slot, so nothing is
+       drawn twice and bedtimes after midnight still work */
+    function slotClass(h) {
+      var t = wake + (((h - wake) % 24) + 24) % 24;
+      if (t >= bedtime) return 'seg-night';
+      for (var m = 0; m < napWindows.length; m++) {
+        if (t >= napWindows[m].start - 0.001 && t < napWindows[m].end - 0.001) return 'seg-nap';
+      }
+      return 'seg-wake';
+    }
     var segs = [];
-
-    /* Prev night sleep: 0 → wake */
-    var prevBedNorm = ((wake - nightDur) % 24 + 24) % 24;
-    if (prevBedNorm < wake) {
-      segs.push({ start: prevBedNorm, end: wake, cls: 'seg-night' });
-      /* Wake time 0..prevBed is also night sleep if it wraps */
-    } else {
-      /* Wraps midnight */
-      segs.push({ start: prevBedNorm, end: 24, cls: 'seg-night' });
-      segs.push({ start: 0, end: wake, cls: 'seg-night' });
+    for (var s5 = 0; s5 < 288; s5++) {
+      var cls = slotClass(s5 / 12), last = segs[segs.length - 1];
+      if (last && last.cls === cls) last.end = (s5 + 1) / 12;
+      else segs.push({ start: s5 / 12, end: (s5 + 1) / 12, cls: cls });
     }
-
-    /* Wake period from wake to first event */
-    /* Add wake stretches between events */
-    var prev = wake;
-    var allMarkers = [wake].concat(events.map(function(e) { return e.time; }));
-
-    /* Draw wake from wake to first nap */
-    segs.push({ start: wake, end: (napWindows.length > 0 ? napWindows[0].start : bedtime), cls: 'seg-wake' });
-
-    /* Draw nap and wake alternating */
-    for (var n = 0; n < napWindows.length; n++) {
-      segs.push({ start: napWindows[n].start, end: napWindows[n].end, cls: 'seg-nap' });
-      var nextStart = n + 1 < napWindows.length ? napWindows[n + 1].start : bedtime;
-      segs.push({ start: napWindows[n].end, end: nextStart, cls: 'seg-wake' });
-    }
-
-    /* Tonight's sleep: bedtime → end of day (24) */
-    if (bedtime <= 24) {
-      segs.push({ start: bedtime, end: 24, cls: 'seg-night' });
-    }
-
-    /* Remove zero-width segs and sort */
-    segs = segs.filter(function(s) { return s.end > s.start && s.end - s.start > 0.01; });
 
     /* Render bar */
     var html = '';

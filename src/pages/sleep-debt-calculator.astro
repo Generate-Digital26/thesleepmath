@@ -31,11 +31,12 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'How much sleep debt is dangerous?',
-    answer: `<p>Van Dongen et al. mapped cumulative sleep debt to cognitive impairment equivalencies using blood alcohol concentration (BAC) as a reference point:</p>
-<p><strong>0–7 hours debt:</strong> Mild impairment, roughly equivalent to 0.02 BAC. Noticeable in complex tasks but manageable.<br>
-<strong>7–14 hours debt:</strong> Moderate impairment, roughly equivalent to 0.05 BAC — the legal driving limit in many countries. Reaction time, attention, and judgment are all measurably reduced.<br>
-<strong>14–21 hours debt:</strong> Severe impairment, roughly equivalent to 0.08 BAC — legally drunk in the United States. Decision-making and motor control are significantly compromised.<br>
-<strong>21+ hours debt:</strong> Critical impairment, equivalent to 0.10+ BAC. Risk of microsleeps, significantly elevated accident risk, serious physiological stress.</p>
+    answer: `<p>There is no exact cutoff, but the risk grows with the size of the debt and with how long it lasts. This calculator uses four bands as a rough guide:</p>
+<p><strong>Under 2 hours in a week:</strong> Little or no debt.<br>
+<strong>2–7 hours:</strong> Mild. Attention and reaction time may start to slip.<br>
+<strong>7–14 hours:</strong> Moderate. This is what sleeping 1–2 hours less than you need every night adds up to.<br>
+<strong>14 hours or more:</strong> Severe. In the Van Dongen et al. (2003) study, two weeks at 6 hours a night slowed people about as much as a full night without sleep.</p>
+<p>You may have seen sleep debt compared to being drunk. That comparison comes from studies of <strong>hours awake in one stretch</strong>, not weekly sleep debt: Williamson and Feyer (2000) found that after 17–19 hours awake, performance on some tests matched or was worse than at a blood alcohol level of 0.05%. If you feel sleepy, don't drive, whatever your total here.</p>
 <p>Any sustained debt beyond 7 hours warrants genuine concern, especially for people who drive, operate machinery, or make high-stakes decisions at work.</p>`,
   },
   {
@@ -222,7 +223,7 @@ const relatedTools = [
           </div>
         </div>
         <div class="impairment-comparison" id="impairment-comparison">
-          After 7 days of 8 hours sleep, your cognitive performance is at full capacity.
+          Your sleep this week was close to what you need.
         </div>
       </div>
 
@@ -258,7 +259,7 @@ const relatedTools = [
         </div>
       </div>
       <p>
-        The BAC equivalency mapping is derived from the impairment data in Van Dongen et al. (2003) and Williamson &amp; Feyer (2000), who compared sleep-deprived performance directly against alcohol-impaired performance on driving simulators.
+        The impairment bands in this calculator are our own simplified guide, informed by Van Dongen et al. (2003). Williamson &amp; Feyer (2000) compared sleep loss with alcohol, but they tested people after 17–19 hours awake in one stretch, so their results can't be converted into a weekly sleep debt total.
       </p>
       <div class="citation">
         Van Dongen, H. P. A., Maislin, G., Mullington, J. M., &amp; Dinges, D. F. (2003). The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation.
@@ -596,42 +597,25 @@ const relatedTools = [
   }
 
   function getImpairmentData(debt) {
+    var d = debt.toFixed(1);
     if (debt < 2) {
-      return {
-        level: 'None — performing at full capacity',
-        pct: 0,
-        comparison: 'After this week of sleep, your cognitive performance is at full capacity. Keep maintaining your sleep schedule.',
-        color: 'green'
-      };
-    } else if (debt < 7) {
-      return {
-        level: 'Mild — like 0.02 BAC',
-        pct: Math.min((debt / 7) * 25, 25),
-        comparison: 'Your reaction time and attention are slightly reduced — similar to a blood alcohol level of 0.02. Fine for routine tasks, but complex decision-making is subtly affected.',
-        color: 'amber'
-      };
-    } else if (debt < 14) {
-      return {
-        level: 'Moderate — like 0.05 BAC (legal limit in many countries)',
-        pct: 25 + Math.min(((debt - 7) / 7) * 30, 30),
-        comparison: 'After ' + debt.toFixed(1) + ' hours of sleep debt, your reaction time is similar to someone at the legal driving limit in many countries (0.05 BAC). Judgment and working memory are measurably impaired.',
-        color: 'amber'
-      };
-    } else if (debt < 21) {
-      return {
-        level: 'Severe — like 0.08 BAC (legally drunk in the US)',
-        pct: 55 + Math.min(((debt - 14) / 7) * 25, 25),
-        comparison: 'After ' + debt.toFixed(1) + ' hours of accumulated sleep debt, your cognitive performance is equivalent to being legally drunk in the US (0.08 BAC). Reaction time, decision-making, and motor control are all significantly compromised.',
-        color: 'red'
-      };
-    } else {
-      return {
-        level: 'Critical — like 0.10+ BAC (significant impairment)',
-        pct: 90,
-        comparison: 'With ' + debt.toFixed(1) + ' hours of sleep debt, your impairment exceeds the legal intoxication limit in the US. Risk of microsleeps is high. Avoid driving and high-stakes decisions until you recover.',
-        color: 'red'
-      };
+      return { level: 'Little or no sleep debt', pct: 5,
+        comparison: 'Your sleep this week was close to what you need. Keep your schedule steady.' };
     }
+    if (debt < 7) {
+      return { level: 'Mild', pct: 15 + (debt - 2) / 5 * 20,
+        comparison: 'With ' + d + ' hours of sleep debt, your attention and reaction time may be a little slower than usual.' };
+    }
+    if (debt < 14) {
+      return { level: 'Moderate', pct: 35 + (debt - 7) / 7 * 25,
+        comparison: 'With ' + d + ' hours of sleep debt, lapses in attention become more likely, and you may not notice them. Take extra care with driving and important decisions.' };
+    }
+    if (debt < 21) {
+      return { level: 'Severe', pct: 60 + (debt - 14) / 7 * 20,
+        comparison: 'With ' + d + ' hours of sleep debt, your reaction time, attention and judgment are likely to be clearly worse than normal. Don\'t drive if you feel sleepy.' };
+    }
+    return { level: 'Critical', pct: 90,
+      comparison: 'With ' + d + ' hours of sleep debt, you could nod off for a few seconds without meaning to. Avoid driving and high-stakes decisions until you have caught up.' };
   }
 
   function buildBarChart(sleepHours, need) {

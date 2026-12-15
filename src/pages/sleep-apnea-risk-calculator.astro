@@ -33,7 +33,7 @@ const faqs: FAQItem[] = [
   {
     question: 'Can sleep apnea be treated?',
     answer: `<p>Yes — sleep apnea can be treated effectively, and in some cases resolved entirely. <strong>CPAP therapy</strong> (continuous positive airway pressure) is the first-line treatment for moderate-to-severe OSA. A bedside machine delivers pressurized air through a mask, keeping the airway open during sleep. Modern CPAP devices are quieter and more comfortable than older models, and most patients experience significant symptom improvement within days of consistent use.</p>
-<p>Other treatment options include <strong>oral appliances</strong> (mandibular advancement devices) that reposition the lower jaw to keep the airway open — effective for mild-to-moderate OSA or CPAP-intolerant patients. <strong>Weight loss</strong> is the most impactful lifestyle modification, as even a 10% reduction in body weight can halve the AHI in overweight patients. <strong>Positional therapy</strong> (avoiding supine sleep) helps patients whose apnea occurs primarily on their back. <strong>Surgical options</strong> such as UPPP, maxillomandibular advancement, or hypoglossal nerve stimulation (Inspire) are available for specific anatomical causes or treatment-refractory cases.</p>`,
+<p>Other treatment options include <strong>oral appliances</strong> (mandibular advancement devices) that reposition the lower jaw to keep the airway open — effective for mild-to-moderate OSA or CPAP-intolerant patients. <strong>Weight loss</strong> is the most impactful lifestyle modification, as a 10% weight loss was linked to about a 26% drop in AHI in a long-term population study (Peppard et al., 2000). <strong>Positional therapy</strong> (avoiding supine sleep) helps patients whose apnea occurs primarily on their back. <strong>Surgical options</strong> such as UPPP, maxillomandibular advancement, or hypoglossal nerve stimulation (Inspire) are available for specific anatomical causes or treatment-refractory cases.</p>`,
   },
   {
     question: 'Who should take this screening?',
@@ -1135,7 +1135,8 @@ const relatedTools = [
     var cm = neckUnit === 'cm' ? val : val * 2.54;
     state.neckValue = cm;
 
-    if (cm > 40) {
+    // Compare in the unit entered: the cutoffs are 40 cm and 16 in, and 16 in is 40.6 cm
+    if (neckUnit === 'cm' ? val > 40 : val > 16) {
       neckResult.textContent = (neckUnit === 'cm' ? '> 40 cm' : '> 16 in') + ' — Yes';
       neckResult.className = 'auto-result over';
       setOptionBtn('neck', 1);

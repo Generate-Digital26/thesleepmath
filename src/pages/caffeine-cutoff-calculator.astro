@@ -12,7 +12,7 @@ import RelatedTools from '@/components/RelatedTools.astro';
 const faqs: FAQItem[] = [
   {
     question: 'How long does caffeine last in your system?',
-    answer: `<p>Caffeine has a <strong>half-life of about 5 hours</strong> in most healthy adults, meaning half the caffeine you consume is still circulating 5 hours later. After 10 hours, roughly 25% remains. It typically takes <strong>12–14 hours</strong> for caffeine to fully clear your system (below 5 mg).</p>
+    answer: `<p>Caffeine has a <strong>half-life of about 5 hours</strong> in most healthy adults, meaning half the caffeine you consume is still circulating 5 hours later. After 10 hours, roughly 25% remains. For one 95 mg cup of coffee, it takes about <strong>21 hours</strong> to drop below 5 mg.</p>
 <p>Individual variation is significant — genetics, medications, and liver function all play a role. Smokers metabolize caffeine roughly twice as fast (half-life ~3 hours), while pregnancy can extend the half-life to 8–12 hours.</p>`,
   },
   {
@@ -22,13 +22,13 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'When should I have my last coffee before bed?',
-    answer: `<p>The general rule is to <strong>stop caffeine at least 6 hours before bedtime</strong>, but this varies based on how much you drink and your personal metabolism. Drake et al. (2013) found that 400 mg of caffeine taken 6 hours before bed still reduced total sleep time by over an hour.</p>
-<p>For a single cup of drip coffee (95 mg) with average metabolism, a cutoff of <strong>5–6 hours before bed</strong> is usually sufficient. For larger doses like cold brew (200 mg) or multiple cups, you may need <strong>8–10 hours</strong> of clearance time. Use the calculator above to get a cutoff time specific to your dose and half-life.</p>`,
+    answer: `<p>Research has tightened on this over time. While early guidelines suggested 6 hours, a 2023 meta-analysis of 24 studies (Gardiner et al.) found a mean recommendation of at least <strong>8.8 hours before bed</strong> for a standard cup of coffee (107 mg). The calculator above applies the actual pharmacokinetic formula to your specific dose and half-life — use that result rather than any rule of thumb.</p>
+<p>For context on the dose question: Drake et al. (2013) found that <strong>400 mg of caffeine</strong> (roughly two large coffees) taken 6 hours before bed still reduced total sleep time by over an hour. For larger doses like cold brew (200 mg) or multiple cups, you may need <strong>8–10 hours</strong> of clearance time. Use the calculator above to get a cutoff time specific to your dose and half-life.</p>`,
   },
   {
     question: 'Does caffeine actually affect sleep quality even if I fall asleep fine?',
     answer: `<p>Yes. Research shows caffeine can significantly reduce <strong>deep sleep (slow-wave sleep)</strong> even when it doesn't affect how quickly you fall asleep. You may feel like you slept fine, but your sleep architecture is disrupted — less time in restorative deep sleep means you wake up less refreshed.</p>
-<p>The Drake et al. study found that participants who consumed caffeine 6 hours before bed lost an average of <strong>41 minutes of sleep</strong> and reported more restlessness, even though many didn't attribute it to caffeine.</p>`,
+<p>The Drake et al. study found that participants who consumed caffeine 6 hours before bed reported losing about <strong>41 minutes of sleep</strong> in their diaries, while the sleep monitor recorded a loss of more than an hour. In other words, they didn't notice the full effect.</p>`,
   },
   {
     question: 'How much caffeine is in common drinks?',
@@ -47,7 +47,7 @@ const faqs: FAQItem[] = [
 const relatedTools = [
   { slug: 'sleep-cycle-calculator', name: 'Sleep cycle calculator', description: 'Find the best times to sleep or wake up' },
   { slug: 'alcohol-sleep-calculator', name: 'Alcohol impact', description: 'How drinks affect your sleep stages' },
-  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '20-item checklist across 5 categories' }
+  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '18-item checklist across 5 categories' }
 ];
 ---
 
@@ -138,7 +138,7 @@ const relatedTools = [
           <label for="halflife" style="margin-bottom:0">Caffeine half-life</label>
           <span class="halflife-val" id="halflife-val">5.0 hrs</span>
         </div>
-        <input type="range" id="halflife" min="3" max="7" step="0.5" value="5">
+        <input type="range" id="halflife" min="3" max="12" step="0.5" value="5">
         <div class="hint">Average is 5 hrs. Slower if pregnant (8–12 hrs) or on birth control (6–7 hrs). Faster if you smoke (3 hrs).</div>
       </div>
     </div>
@@ -147,25 +147,25 @@ const relatedTools = [
     <div class="results-panel">
       <div class="result-hero" id="result-hero">
         <div class="result-label">Your last safe coffee is at</div>
-        <div class="cutoff-time" id="cutoff-time">5:08</div>
+        <div class="cutoff-time" id="cutoff-time">1:22</div>
         <div class="cutoff-period" id="cutoff-period">PM</div>
         <div class="cutoff-sub" id="cutoff-sub">
-          That's <strong id="hours-before">5.9 hrs</strong> before bedtime.
-          You'll have <strong id="mg-at-bed">~22 mg</strong> in your system when you go to sleep.
+          That's <strong id="hours-before">9.6 hrs</strong> before bedtime.
+          You'll have <strong id="mg-at-bed">~25 mg</strong> in your system when you go to sleep.
         </div>
       </div>
 
       <div class="stat-grid">
         <div class="stat-card s-amber">
-          <div class="stat-num" id="stat-pct">23%</div>
+          <div class="stat-num" id="stat-pct">26%</div>
           <div class="stat-label">caffeine remaining at bedtime</div>
         </div>
         <div class="stat-card s-coral">
-          <div class="stat-num" id="stat-halflives">1.2</div>
+          <div class="stat-num" id="stat-halflives">1.9</div>
           <div class="stat-label">half-lives before bed</div>
         </div>
         <div class="stat-card s-primary">
-          <div class="stat-num" id="stat-clear">~14h</div>
+          <div class="stat-num" id="stat-clear">~21h</div>
           <div class="stat-label">to fully clear (&lt;5 mg)</div>
         </div>
       </div>
@@ -461,10 +461,10 @@ const relatedTools = [
     return hl * Math.log2(c0 / target);
   }
   function formatTime12(dh) {
-    let h = ((dh % 24) + 24) % 24;
+    let h = ((Math.round(dh * 60) / 60 % 24) + 24) % 24;
     const p = h >= 12 ? 'PM' : 'AM';
     let dH = Math.floor(h) % 12; if (dH === 0) dH = 12;
-    const m = Math.round((h - Math.floor(h)) * 60);
+    const m = Math.floor((h - Math.floor(h)) * 60 + 0.001);
     return { time: dH + ':' + m.toString().padStart(2,'0'), period: p };
   }
   function formatTimeLabel(dh) { const f = formatTime12(dh); return f.time + ' ' + f.period; }
@@ -493,8 +493,8 @@ const relatedTools = [
     const cf = formatTime12(cutoff);
     cutoffTimeEl.textContent = cf.time; cutoffPeriodEl.textContent = cf.period;
     hoursBefore.textContent = hrsToT.toFixed(1)+' hrs';
-    mgAtBed.textContent = '~'+Math.round(thresh)+' mg';
-    statPct.textContent = Math.round(thresh/total*100)+'%';
+    mgAtBed.textContent = '~'+Math.round(Math.min(thresh,total))+' mg';
+    statPct.textContent = Math.round(Math.min(1,thresh/total)*100)+'%';
     statHalflives.textContent = (hrsToT/hl).toFixed(1);
     const clr = hoursToReach(total,5,hl);
     statClear.textContent = clr<24?'~'+Math.round(clr)+'h':'~'+(clr/24).toFixed(1)+'d';
@@ -506,8 +506,7 @@ const relatedTools = [
     if(total>400) imp.push({c:'red',t:total+' mg exceeds the FDA daily limit of 400 mg. Consider reducing.'});
     if(hrsToT>10) imp.push({c:'yellow',t:'With '+total+' mg you need 10+ hours clearance. Morning-only caffeine is safest.'});
     else if(hrsToT>6) imp.push({c:'yellow',t:'Cutoff is '+hrsToT.toFixed(1)+' hrs before bed. Afternoon coffee is your last.'});
-    const sl = total>200?'40–60 min':total>100?'20–40 min':'10–20 min';
-    imp.push({c:'yellow',t:'Drake et al. found caffeine 6 hrs before bed still cut sleep by '+sl+'.'});
+    imp.push({c:'yellow',t:'Drake et al. found 400 mg of caffeine taken 6 hrs before bed still cut sleep by more than an hour.'});
     if(hl>5.5) imp.push({c:'yellow',t:'Slower metabolism ('+hl+'h) means caffeine lingers. Be conservative.'});
     else if(hl<4.5) imp.push({c:'green',t:'Faster metabolism ('+hl+'h) clears caffeine quicker.'});
     imp.push({c:'green',t:'Below '+thresh+' mg at bedtime, most adults sleep without disruption.'});

@@ -12,12 +12,12 @@ import RelatedTools from '@/components/RelatedTools.astro';
 const faqs: FAQItem[] = [
   {
     question: 'What is the best time to exercise for sleep?',
-    answer: `<p>The <strong>best time to exercise for sleep</strong> depends on your chronotype, but the broadest research consensus points to late afternoon — roughly 3:00–6:00 PM — as the sweet spot for most people. This window aligns with the body's natural core temperature peak, which occurs 4–6 hours before the circadian-driven temperature drop that initiates sleep onset. Exercising when body temperature is already elevated allows you to push harder, recover faster, and then benefit from the accelerated temperature decline afterward, which promotes deeper slow-wave sleep. Stutz et al. (2019) meta-analysis of 23 studies confirmed that vigorous evening exercise does <em>not</em> impair sleep in most people when scheduled at least 90 minutes before bed.</p>
+    answer: `<p>The <strong>best time to exercise for sleep</strong> depends on your chronotype, but the broadest research consensus points to late afternoon — roughly 3:00–6:00 PM — as the sweet spot for most people. This window aligns with the body's natural core temperature peak, which occurs 4–6 hours before the circadian-driven temperature drop that initiates sleep onset. Exercising when body temperature is already elevated allows you to push harder, recover faster, and then benefit from the accelerated temperature decline afterward, which promotes deeper slow-wave sleep. A meta-analysis of 23 studies by Stutz et al. (2019) found that evening exercise does <em>not</em> generally harm sleep, though vigorous exercise ending within an hour of bedtime might.</p>
 <p>Morning exercise carries its own advantages, particularly for <strong>lion chronotypes</strong> (natural early risers), whose cortisol peaks arrive earlier and make morning sessions feel energizing rather than depleting. A 2019 study in the <em>Journal of Physiology</em> found that exercise at 7:00 AM shifted circadian rhythms earlier (helpful for owls trying to advance their schedule), while evening exercise at 7:00 PM shifted rhythms later — meaning exercise timing can also be used as a deliberate chronotherapy tool. The calculator above combines chronotype data with exercise type to give you a personalized window ranked by suitability.</p>`,
   },
   {
     question: 'Does working out before bed hurt sleep quality?',
-    answer: `<p><strong>Working out before bed</strong> has a nuanced relationship with sleep that depends heavily on exercise intensity, individual chronotype, and how close to bedtime the workout ends. The conventional wisdom that all evening exercise disrupts sleep is now largely considered outdated. The landmark meta-analysis by Stutz et al. (2019) — which reviewed 23 controlled studies totaling over 1,000 participants — found that moderate-intensity exercise ending at least 1 hour before bed did not significantly impair sleep onset, total sleep time, or sleep efficiency. In fact, many participants showed improved slow-wave (deep) sleep after moderate evening exercise.</p>
+    answer: `<p><strong>Working out before bed</strong> has a nuanced relationship with sleep that depends heavily on exercise intensity, individual chronotype, and how close to bedtime the workout ends. The conventional wisdom that all evening exercise disrupts sleep is now largely considered outdated. A meta-analysis of 23 studies by Stutz et al. (2019) found that evening exercise did not generally impair sleep in healthy adults. Compared with no exercise, it slightly increased slow-wave (deep) sleep, by about 1.3 percentage points.</p>
 <p>Where the evidence does support caution is with <strong>vigorous, high-intensity exercise within 60 minutes of bedtime</strong>. This can elevate heart rate, core body temperature, and sympathetic nervous system activity (adrenaline, noradrenaline) to levels that compete with the physiological cooling and parasympathetic shift required for sleep onset. Wolf chronotypes (natural night owls) show the most resilience to late-night sessions — their cortisol and melatonin rhythms are phase-delayed, meaning their bodies haven't yet begun the sleep-preparatory cascade at 10:00 PM when a morning-type person's system is already winding down. The practical rule: finish intense cardio or HIIT at least 90 minutes before your target bedtime; yoga, stretching, or light strength work can go closer.</p>`,
   },
   {
@@ -27,8 +27,8 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'Can HIIT before bed disrupt sleep?',
-    answer: `<p><strong>HIIT (high-intensity interval training) before bed</strong> is the exercise modality most likely to disrupt sleep when scheduled too close to lights-out. HIIT drives a pronounced sympathetic nervous system response — heart rate can reach 85–95% of maximum, catecholamine (adrenaline, noradrenaline) secretion spikes sharply, and core body temperature can rise by 1.5–2°C. All three of these physiological changes are antithetical to sleep initiation, which requires parasympathetic dominance, heart rate deceleration, and a falling core temperature. The Stutz et al. (2019) meta-analysis specifically noted that studies including vigorous-intensity exercise within 60 minutes of bedtime showed the highest probability of sleep disruption — including delayed sleep onset and reduced slow-wave sleep depth.</p>
-<p>That said, HIIT is not completely off the table for evening exercisers. <strong>Wolf chronotypes with late-shifted melatonin onset</strong> (often after midnight) can comfortably complete a HIIT session at 9:00 PM and still have a 2–3 hour buffer before their actual sleep window opens. Additionally, individuals who are highly fit tend to clear catecholamines and normalize heart rate more rapidly post-exercise, reducing the disruptive window. A practical rule: if your target bedtime is 11:00 PM, end HIIT by 9:00 PM — giving 90 minutes minimum. Substitute with yoga, bodyweight flow, or light resistance training if you must exercise within 60 minutes of sleep. This calculator flags HIIT sessions within the danger zone and suggests safer alternatives.</p>`,
+    answer: `<p><strong>HIIT (high-intensity interval training) before bed</strong> is the exercise modality most likely to disrupt sleep when scheduled too close to lights-out. HIIT drives a pronounced sympathetic nervous system response — heart rate can reach 85–95% of maximum, catecholamine (adrenaline, noradrenaline) secretion spikes sharply, and core body temperature can rise by 1.5–2°C. All three of these physiological changes are antithetical to sleep initiation, which requires parasympathetic dominance, heart rate deceleration, and a falling core temperature. The Stutz et al. (2019) meta-analysis noted that vigorous exercise ending an hour or less before bedtime might make it harder to fall asleep and reduce total sleep, though the authors said this rested on very little data.</p>
+<p>That said, HIIT is not completely off the table for evening exercisers. <strong>Wolf chronotypes with late-shifted melatonin onset</strong> (often after midnight) can comfortably complete a HIIT session at 9:00 PM and still have a 2–3 hour buffer before their actual sleep window opens. Additionally, individuals who are highly fit tend to clear catecholamines and normalize heart rate more rapidly post-exercise, reducing the disruptive window. A practical rule: if your target bedtime is 11:00 PM, end HIIT by 9:30 PM to leave 90 minutes. Substitute with yoga, bodyweight flow, or light resistance training if you must exercise within 60 minutes of sleep. This calculator flags HIIT sessions within the danger zone and suggests safer alternatives.</p>`,
   },
   {
     question: 'How does exercise timing affect sleep quality?',
@@ -37,7 +37,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: 'How long before bed should you stop exercising?',
-    answer: `<p>The evidence-based recommendation is to stop <strong>vigorous exercise at least 90 minutes before your target bedtime</strong>. This buffer allows core body temperature to begin its post-exercise descent, heart rate to return within 20 beats per minute of resting baseline, and catecholamine (adrenaline) levels to clear sufficiently for parasympathetic recovery. The Stutz et al. (2019) meta-analysis — the most comprehensive review of this question to date, covering 1,000+ participants across 23 studies — found that the negative effects of vigorous evening exercise on sleep were largely confined to sessions ending less than 60 minutes before bed, and that the 90-minute cutoff essentially eliminated sleep disruption across chronotypes.</p>
+    answer: `<p>The evidence-based recommendation is to stop <strong>vigorous exercise at least 90 minutes before your target bedtime</strong>. This buffer allows core body temperature to begin its post-exercise descent, heart rate to return within 20 beats per minute of resting baseline, and catecholamine (adrenaline) levels to clear sufficiently for parasympathetic recovery. The Stutz et al. (2019) meta-analysis of 23 studies suggested that vigorous exercise might affect sleep when it ends an hour or less before bed. Our 90-minute buffer for HIIT adds a safety margin on top of that; it is not a cutoff tested in the research.</p>
 <p>The cutoff is <strong>intensity-dependent and chronotype-modulated</strong>. Moderate-intensity exercise (brisk walking, cycling at 60–70% max heart rate, lighter strength training) can safely end 60 minutes before bed for most chronotypes. Gentle exercise — yoga, stretching, tai chi, walking — can be performed 30 minutes before bed and has been shown to <em>improve</em> sleep onset in some populations, particularly older adults and those with insomnia (Halpern et al., 2014). Wolf chronotypes with late-shifted circadian timing can compress these cutoffs by 20–30 minutes given their delayed melatonin onset. The timeline visualization in the calculator above translates your chronotype and workout type into a color-coded exercise window: green means safe, amber means finish up soon, red means high disruption risk for your profile.</p>`,
   },
 ];
@@ -45,7 +45,7 @@ const faqs: FAQItem[] = [
 const relatedTools = [
   { slug: 'circadian-rhythm-calculator', name: 'Circadian rhythm map', description: 'Map your personal 24-hour body clock' },
   { slug: 'chronotype-quiz', name: 'Chronotype quiz', description: 'Lion, bear, wolf, or dolphin?' },
-  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '20-item checklist across 5 categories' }
+  { slug: 'sleep-hygiene-calculator', name: 'Sleep hygiene audit', description: '18-item checklist across 5 categories' }
 ];
 ---
 
@@ -56,7 +56,7 @@ const relatedTools = [
   <Nav />
 
   <!-- BREADCRUMB -->
-  <Breadcrumb current="Exercise Timing Optimizer" currentPath="/exercise-timing-calculator" />
+  <Breadcrumb current="Exercise Timing Calculator" currentPath="/exercise-timing-calculator" />
 
   <!-- CALC HEADER -->
   <div class="calc-header">
@@ -71,7 +71,7 @@ const relatedTools = [
         </svg>
       </div>
       <div>
-        <h1>Exercise Timing Optimizer</h1>
+        <h1>Exercise Timing Calculator</h1>
       </div>
     </div>
     <p class="subtitle">Find the best time to exercise for sleep. Enter your chronotype and workout details — get personalized exercise windows ranked by sleep impact, backed by circadian science.</p>
@@ -244,7 +244,7 @@ const relatedTools = [
       <p>
         <strong>Testosterone and growth hormone timing</strong> add a further layer for strength athletes. Testosterone peaks in the morning (highest between 7:00–10:00 AM), and strength training during this window maximizes anabolic response. Growth hormone is primarily secreted during slow-wave sleep in the first 90-minute cycle — meaning an evening strength session that deepens NREM sleep can increase nightly GH output, creating a positive performance loop. A 2005 review by Youngstedt across 38 controlled studies found that acute exercise consistently produced significant improvements in total sleep time and slow-wave sleep, with effect sizes growing with exercise duration and intensity — up to the disruption threshold.
       </p>
-      <table class="science-table">
+      <div class="table-scroll"><table class="science-table">
         <thead>
           <tr><th>Chronotype</th><th>Cortisol peak</th><th>Melatonin onset</th><th>Optimal window</th><th>Latest HIIT cutoff</th></tr>
         </thead>
@@ -254,7 +254,7 @@ const relatedTools = [
           <tr><td>Wolf</td><td class="mono">9:00–11:00 AM</td><td class="mono">~12:00 AM</td><td class="mono">5:00–8:00 PM</td><td class="mono">10:30 PM</td></tr>
           <tr><td>Dolphin</td><td class="mono">Variable</td><td class="mono">Variable</td><td class="mono">4:00–6:00 PM</td><td class="mono">8:30 PM</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="citation">
         Youngstedt, S.D. (2005). Effects of exercise on sleep. <em>Clinics in Sports Medicine, 24(2), 355–365.</em>
       </div>
@@ -268,11 +268,12 @@ const relatedTools = [
 
   <FAQ items={faqs} />
 
-  <CalcSchema name="Exercise Timing Optimizer" description="Find the best time to exercise for better sleep. This chronotype-aware exercise timing tool shows optimal workout windows based on your chronotype and exercise type — backed by sleep research." slug="exercise-timing-calculator" />
+  <CalcSchema name="Exercise Timing Calculator" description="Find the best time to exercise for better sleep. This chronotype-aware exercise timing tool shows optimal workout windows based on your chronotype and exercise type — backed by sleep research." slug="exercise-timing-calculator" />
   <Footer />
 </BaseLayout>
 
 <style is:global>
+  .table-scroll { overflow-x: auto; }
   /* ===== CSS VARS ===== */
   :root {
     --bg: #faf9f7;
@@ -706,6 +707,7 @@ const relatedTools = [
     var ex  = EXTYPE[state.extype];
     var dur = state.duration / 60; /* hours */
     var bedH = state.bedtimeMinutes / 60;
+    if (bedH < 12) bedH += 24; /* bedtime after midnight belongs to the same evening */
     var mult = FITNESS_MULT[state.fitness];
 
     /* Effective buffer (minutes) based on intensity and fitness */
@@ -782,6 +784,10 @@ const relatedTools = [
     ];
 
     /* Sort by score descending */
+    windows.forEach(function(w) {
+      w.gapH = bedH - w.endH;
+      w.tempFit = Math.max(0, 1 - Math.abs((w.startH + w.endH) / 2 - tempPeakH) / 4);
+    });
     windows.sort(function(a, b) { return b.score - a.score; });
 
     /* Classify */
@@ -879,36 +885,7 @@ const relatedTools = [
     var bedH  = data.bedH;
     var wakeH = CHRONO[state.chronotype].wake;
 
-    /* Build segments array: {startH, endH, color, label} */
-    var segs = [];
-
-    /* Sleep block */
-    if (wakeH < bedH) {
-      /* Sleep crosses midnight: 0 -> wakeH, bedH -> 24 */
-      segs.push({ s: 0,     e: wakeH, color: '#c4b5fd', label: 'Sleep' });
-      segs.push({ s: wakeH, e: bedH,  color: '#f0eef5', label: 'Awake' });
-      segs.push({ s: bedH,  e: 24,    color: '#c4b5fd', label: 'Sleep' });
-    } else {
-      /* Normal day: wakeH -> bedH awake */
-      segs.push({ s: 0,     e: wakeH, color: '#c4b5fd', label: 'Sleep' });
-      segs.push({ s: wakeH, e: bedH,  color: '#f0eef5', label: 'Awake' });
-      segs.push({ s: bedH,  e: 24,    color: '#c4b5fd', label: 'Sleep' });
-    }
-
-    /* Overlay exercise windows */
     var winColors = { optimal: '#10b981', acceptable: '#f59e0b', avoid: '#ff6b52' };
-
-    data.windows.forEach(function(w) {
-      /* Clamp to 0-24 */
-      var s = Math.max(0, w.startH);
-      var e = Math.min(24, w.endH);
-      if (s < e) {
-        segs.push({ s: s, e: e, color: winColors[w.rating], label: w.label + ' (' + w.ratingLabel + ')' });
-      }
-    });
-
-    /* Sort and build bar */
-    segs.sort(function(a, b) { return a.s - b.s; });
 
     /* Flatten overlapping segments: later segs (exercise) override earlier (background) */
     /* Simple approach: build 2880 quarter-minute slots, fill, then compress */
@@ -918,21 +895,17 @@ const relatedTools = [
       slots[i] = { color: defaultColor, label: 'Awake' };
     }
 
-    /* Fill sleep first */
-    if (wakeH <= bedH) {
-      for (var i = 0; i < Math.round(wakeH * 60); i++) slots[i] = { color: '#c4b5fd', label: 'Sleep' };
-      for (var i = Math.round(bedH * 60); i < 1440; i++) slots[i] = { color: '#c4b5fd', label: 'Sleep' };
-    } else {
-      for (var i = Math.round(wakeH * 60); i < Math.round(bedH * 60); i++) slots[i] = { color: '#c4b5fd', label: 'Sleep' };
-    }
+    /* Fill sleep first: bedtime to wake, wrapping past midnight if needed */
+    var bedM = Math.round(bedH * 60) % 1440;
+    var sleepLen = (Math.round(wakeH * 60) - bedM + 1440) % 1440;
+    for (var i = 0; i < sleepLen; i++) slots[(bedM + i) % 1440] = { color: '#c4b5fd', label: 'Sleep' };
 
     /* Overlay exercise windows */
     data.windows.forEach(function(w) {
-      var s = Math.max(0, Math.round(w.startH * 60));
-      var e = Math.min(1440, Math.round(w.endH * 60));
-      var c = winColors[w.rating];
+      var s = Math.round(w.startH * 60);
+      var e = Math.round(w.endH * 60);
       var lbl = w.label + ' (' + w.ratingLabel + ') ' + fmt12h(w.startH) + '–' + fmt12h(w.endH);
-      for (var i = s; i < e; i++) slots[i] = { color: c, label: lbl };
+      for (var i = s; i < e; i++) slots[((i % 1440) + 1440) % 1440] = { color: winColors[w.rating], label: lbl };
     });
 
     /* Compress into runs */
@@ -970,25 +943,18 @@ const relatedTools = [
   }
 
   function renderImpact(data) {
-    var ex = EXTYPE[state.extype];
-    var ch = CHRONO[state.chronotype];
     var best = data.windows[0];
-    var worstScore = Math.min.apply(null, data.windows.map(function(w) { return w.score; }));
+    var gapH = Math.floor(best.gapH), gapM = Math.round((best.gapH - gapH) * 60);
+    if (gapM === 60) { gapH++; gapM = 0; }
 
-    /* Compute impact metrics based on best window */
-    var sleepOnset    = Math.round((1 - best.score * 0.4) * 25 + 5);   /* minutes to fall asleep */
-    var swsBoost      = Math.round(best.score * 18);                     /* % improvement in slow-wave */
-    var remQuality    = Math.round(50 + best.score * 40);               /* % of optimal REM */
-    var nextDayAlert  = Math.round(55 + best.score * 35);               /* % next-day alertness */
-
-    var html = '<div class="impact-title">Projected sleep impact — optimal window</div>';
+    /* Shows what the rating is made of. It does not predict sleep itself. */
+    var html = '<div class="impact-title">Why this window came top</div>';
     html += '<div class="impact-rows">';
 
     var rows = [
-      { label: 'Sleep onset latency', val: sleepOnset + ' min', barPct: Math.round((1 - (sleepOnset - 5) / 25) * 100), color: '#7c6aff' },
-      { label: 'Slow-wave sleep boost', val: '+' + swsBoost + '%', barPct: swsBoost / 20 * 100, color: '#10b981' },
-      { label: 'REM quality index', val: remQuality + '%', barPct: remQuality, color: '#38b6ff' },
-      { label: 'Next-day alertness', val: nextDayAlert + '%', barPct: nextDayAlert, color: '#f59e0b' },
+      { label: 'Time left before bed', val: gapH + 'h' + (gapM ? ' ' + gapM + 'm' : ''), barPct: Math.min(100, best.gapH / 12 * 100), color: '#7c6aff' },
+      { label: 'Close to body temp peak', val: Math.round(best.tempFit * 100) + '%', barPct: best.tempFit * 100, color: '#ff6b52' },
+      { label: 'Overall match', val: Math.round(best.score * 100) + '%', barPct: best.score * 100, color: '#10b981' },
     ];
 
     rows.forEach(function(r) {
