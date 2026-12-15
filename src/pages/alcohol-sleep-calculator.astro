@@ -264,8 +264,8 @@ const relatedTools = [
         This calculator uses the <strong>Widmark formula</strong> to estimate blood alcohol concentration:
       </p>
       <div class="formula-box">
-        <div class="formula-main">BAC = (drinks × 14g) / (weight<sub>kg</sub> × r) − (0.015 × hours)</div>
-        <div class="formula-desc">r = 0.68 (male) or 0.55 (female) · 14g = one standard drink · 0.015 = hourly elimination rate</div>
+        <div class="formula-main">BAC (%) = [(drinks × 14g) / (weight<sub>g</sub> × r)] × 100 − (0.015 × hours)</div>
+        <div class="formula-desc">weight in grams (kg × 1,000) · r = 0.68 (male) or 0.55 (female) · 14g = one standard drink · 0.015 = hourly elimination rate (% per hour)</div>
       </div>
       <p>
         Sleep stage impacts are modeled from <strong>Ebrahim et al. (2013)</strong>, a meta-analysis of 27 studies examining alcohol's dose-dependent effects on sleep architecture. Low-dose alcohol (&lt;0.05 BAC) causes mild REM suppression; moderate doses (0.05–0.10) significantly fragment the second half of the night; high doses (&gt;0.10) cause severe REM suppression and substantially reduced sleep quality.
@@ -690,7 +690,8 @@ const relatedTools = [
     var r = isMale ? 0.68 : 0.55;
     var stdDrinks = drinks * DRINK_STD[drinkType];
     var alcoholGrams = stdDrinks * 14;
-    var bac = (alcoholGrams / (weightKg * r)) - (0.015 * hoursElapsed);
+    /* grams / (body weight in grams × r) × 100 → % (g/dL) */
+    var bac = (alcoholGrams / (weightKg * 1000 * r)) * 100 - (0.015 * hoursElapsed);
     return Math.max(0, bac);
   }
 
@@ -700,7 +701,7 @@ const relatedTools = [
     var r = isMale ? 0.68 : 0.55;
     var stdDrinks = drinks * DRINK_STD[drinkType];
     var alcoholGrams = stdDrinks * 14;
-    var rawBac = alcoholGrams / (weightKg * r);
+    var rawBac = (alcoholGrams / (weightKg * 1000 * r)) * 100;
     if (rawBac <= threshold) return 0;
     return (rawBac - threshold) / 0.015;
   }
